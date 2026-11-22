@@ -16,6 +16,7 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-anton)"],
         body: ["var(--font-grotesk)"],
+        head: ["var(--font-roboto-mono)"],
       },
     },
   },

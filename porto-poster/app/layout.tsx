@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Space_Grotesk } from "next/font/google";
+import { Anton, Space_Grotesk, Roboto_Mono } from "next/font/google";
 import "./globals.css";
 
 const anton = Anton({
@@ -14,10 +14,18 @@ const grotesk = Space_Grotesk({
   variable: "--font-grotesk",
 });
 
+const robotoMono = Roboto_Mono({
+  subsets: ["latin"],
+  weight: ["600"],
+  style: ["normal", "italic"],
+  variable: "--font-roboto-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Harun Njihia Muriuki — Engineer & Builder",
+  title: "Harun Njihia Muriuki — AI Engineer & Finacle Engineer",
   description:
-    "Finacle engineer and full-stack developer in Nairobi, working across core banking, applied AI, and the web.",
+    "AI engineer and Finacle core banking engineer in Nairobi, building RAG, graph analytics and full-stack systems for banking.",
 };
 
 export default function RootLayout({
@@ -26,7 +34,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${anton.variable} ${grotesk.variable}`}>
+    <html
+      lang="en"
+      className={`${anton.variable} ${grotesk.variable} ${robotoMono.variable}`}
+    >
       <body className="font-body">
         <div className="grain" />
         {children}
