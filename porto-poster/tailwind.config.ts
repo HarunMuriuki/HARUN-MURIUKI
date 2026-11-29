@@ -14,8 +14,8 @@ const config: Config = {
         moss: "#2F6E4E",
       },
       fontFamily: {
-        display: ["var(--font-anton)"],
-        body: ["var(--font-grotesk)"],
+ display: ["var(--font-bricolage)", "system-ui", "sans-serif"],
+  body: ["var(--font-newsreader)", "Georgia", "serif"],
         head: ["var(--font-roboto-mono)"],
       },
     },

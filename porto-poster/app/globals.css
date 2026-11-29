@@ -10,11 +10,24 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
+/* body {
   background-color: #000000;
   color: #edeae4;
   overflow-x: hidden;
   letter-spacing: 0.051em;
+} */
+
+body {
+  background-color: #000000;
+  color: #edeae4;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid #ff5a36;
+  outline-offset: 3px;
 }
 
 /* subtle risograph grain, layered over everything */
