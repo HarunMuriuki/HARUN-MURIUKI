@@ -401,7 +401,7 @@ export default function Home() {
                               className="border-l border-paper/15 pl-4 sm:pl-5 " 
                             >
                               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                                <h4 className="font-sans text-lg font-medium text-paper underline font-black" >
+                                <h4 className="font-sans text-lg text-paper underline font-black" >
                                   {engagement.client}
                                 </h4>
                                 <p className="text-[12px] text-paper/45">

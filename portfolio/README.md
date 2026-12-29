@@ -1,4 +1,4 @@
-# porto-studio
+# portfolio
 
 Engineering portfolio for Harun Njihia Muriuki. Next.js 14 App Router, React 18, Tailwind CSS 3 and Framer Motion for the hero drag interactions.
 
