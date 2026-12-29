@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  background-color: #060608;
+  color: #edeae4;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #ff5a36;
+  color: #060608;
+}
+
+:focus-visible {
+  outline: 2px solid #ff5a36;
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a30;
+  border: 2px solid #060608;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5a36;
+}
+
+/* fine print grain over the whole page */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: screen;
+  background-image: radial-gradient(#edeae4 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+.card-drag {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.card-drag:active {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

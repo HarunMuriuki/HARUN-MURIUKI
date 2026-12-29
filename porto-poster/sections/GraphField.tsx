@@ -128,13 +128,13 @@ export default function GraphField() {
 
       for (const n of nodes) {
         ctx.beginPath();
-        ctx.fillStyle = `rgba(${RGB},${(n.flag ? 0.4 : 0.22) * INTENSITY})`;
+        ctx.fillStyle = `rgba(${RGB},${(n.flag ? 0.10 : 0.08) * INTENSITY})`;
         ctx.arc(n.x, n.y, n.r, 0, 6.283);
         ctx.fill();
 
         if (n.flag) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(${RGB},${0.14 * INTENSITY})`;
+ctx.strokeStyle = `rgba(${RGB},${0.01* INTENSITY})`;
           ctx.arc(n.x, n.y, n.r + 4 + Math.sin(t / 400 + n.ph) * 3, 0, 6.283);
           ctx.stroke();
         }

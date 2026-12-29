@@ -100,7 +100,33 @@ const skills: Skill[] = [
 
 const rotations = [-1.5, 1.2, -0.8, 1.5, -1.2, 0.9];
 
+const tickerWords = [
+  "FINACLE", "RAG", "NEO4J", "KAFKA", "DEBEZIUM", "OLLAMA",
+  "QDRANT", "FASTAPI", "NEXT.JS", "ORACLE PL/SQL", "GO", "DOCKER",
+];
+
 /* ---------- helpers (local to this section) ---------- */
+
+function Ticker() {
+  const reduce = useReducedMotion();
+  const row = [...tickerWords, ...tickerWords];
+  return (
+    <div className="relative z-10 overflow-hidden border-y-2 border-paper/20 bg-coral py-2 text-ink">
+      <motion.div
+        className="flex w-max whitespace-nowrap font-display text-lg sm:text-2xl"
+        animate={reduce ? undefined : { x: ["0%", "-50%"] }}
+        transition={{ duration: 30, ease: "linear", repeat: Infinity }}
+      >
+        {row.map((w, i) => (
+          <span key={i} className="flex items-center gap-8 pr-8">
+            {w}
+            <span>✦</span>
+          </span>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
 
 function useFinePointer() {
   const [fine, setFine] = useState(true);

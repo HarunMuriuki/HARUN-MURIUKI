@@ -138,7 +138,7 @@ function DragSticker({
       animate={{ opacity: 1, scale: 1, rotate: r }}
       transition={{ delay, type: "spring", stiffness: 260, damping: 18 }}
       style={{ left: l, top: t }}
-      className={`card-drag riso-shadow-sm absolute z-20 select-none border-2 border-ink px-3 py-1.5 font-display text-sm sm:text-base ${cls}`}
+      className={`card-drag riso-shadow-sm absolute z-20 select-none border-2 border-ink px-4 py-2 font-display text-xs uppercase tracking-[0.12em] outline outline-1 outline-offset-[-5px] outline-ink/25 sm:text-sm ${cls}`}
     >
       {label}
     </motion.div>
@@ -264,8 +264,11 @@ export default function Hero() {
             OPEN TO AI ENGINEERING ROLES · NAIROBI
           </span>
 
-          <h1 className="mt-5 font-black text-[clamp(3.5rem,14vw,11rem)] uppercase leading-[0.86]  tracking-tight">
-            <Letters text="HARUN" />
+          <h1
+            className="mt-5 font-black uppercase leading-[0.86] tracking-tight"
+            style={{ fontSize: "clamp(3.5rem, 11vw, 7rem)" }}
+          >
+                        <Letters text="HARUN" />
             <br />
             <Letters text="MURIUKI" />
           </h1>
