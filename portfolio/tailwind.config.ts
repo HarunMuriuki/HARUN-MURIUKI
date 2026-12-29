@@ -19,6 +19,7 @@ const config: Config = {
         serif: ["var(--font-cormorant-garamond)", "Georgia", "serif"],
         sans: ["var(--font-public-sans)", "system-ui", "sans-serif"],
         calibri: ["Calibri", "Carlito", "Arial", "sans-serif"],
+        cinzel: ["var(--font-cinzel)", "Georgia", "serif"],
       },
     },
   },

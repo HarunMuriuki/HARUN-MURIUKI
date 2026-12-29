@@ -291,11 +291,11 @@ function IdCard({ constraints }: { constraints: RefObject<HTMLDivElement | null>
       </div>
 
       <div className="mt-3 grid h-20 place-items-center border border-paper/15 bg-night sm:h-28">
-        <span className="font-serif text-5xl leading-none text-paper sm:text-6xl">HM</span>
+        <span className="font-cinzel text-5xl leading-none text-paper sm:text-6xl">HM</span>
       </div>
 
       <div className="mt-3">
-        <div className="font-serif text-lg leading-none text-paper sm:text-xl">
+        <div className="font-cinzel text-small leading-none text-paper sm:text-xl">
           Harun Muriuki
         </div>
         <div className="mt-1.5 text-[11px] leading-relaxed text-paper/55 sm:text-[12px]">
@@ -375,7 +375,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: started ? 1 : 0, y: started ? 0 : 18 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-4 font-serif text-[clamp(3.5rem,9vw,7rem)] font-medium leading-[0.88] tracking-[-0.035em] text-paper"
+          className="mt-4 font-cinzel text-[clamp(3.5rem,9vw,5rem)] font-medium leading-[0.88] tracking-[-0.035em] text-paper"
         >
           Harun
           <br />

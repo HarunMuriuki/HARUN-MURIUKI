@@ -3,6 +3,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
+type ProjectLink = {
+  label: "GitHub" | "Live Demo" | "Documentation" | "Case Study";
+  url: string;
+};
+
 type Project = {
   id: string;
   title: string;
@@ -10,96 +15,167 @@ type Project = {
   summary: string;
   problem: string;
   approach: string;
-  decisions: string[];
+  highlights: string[];
   stack: string[];
   status: string;
+  links: ProjectLink[];
 };
 
 const projects: Project[] = [
-   {
-    id: "Finacle-GoAML reporting",
-    title: "Finacle PL/SQL reporting",
-    context: "Core banking, production reporting",
+  {
+    id: "finacle-reporting",
+    title: "Finacle SQL & PL/SQL Reporting",
+    context: "Core Banking · Financial Data · Production Reporting",
     summary:
-      "Oracle SQL and PL/SQL reporting for a live Finacle core banking platform, covering operational, compliance and investigation needs.",
+      "A collection of Oracle SQL and PL/SQL reporting solutions developed around Infosys Finacle, supporting banking operations, financial analysis, compliance reporting and transaction investigations.",
     problem:
-      "Banking operations and compliance teams need reliable reports from complex core banking tables without adding unnecessary load to production systems.",
+      "Core banking reporting requires more than retrieving records. Financial transactions can span multiple related tables, contain different posting components and involve currency or product-specific rules. Reports must accurately represent this data while remaining practical to execute against a live banking database.",
     approach:
-      "Wrote and tuned Oracle SQL and PL/SQL for interest accrual, AML, multi-currency handling, loan portfolio and duplicate detection, and delivered operational reports in JASPER and MRT.",
-    decisions: [
-      "Optimised queries and stored procedures to reduce database load and improve transaction processing times.",
-      "Worked from the actual Finacle data model so reports reflect how postings fan out across tables.",
+      "Developed SQL queries, PL/SQL routines and stored procedures using the Finacle data model. Reporting work covered interest accruals, AML-related investigations, multi-currency transactions, loan portfolios and duplicate detection. Delivered reports through JasperReports and MRT.",
+    highlights: [
+      "Developed reporting logic around Finacle account, transaction, posting and product data structures.",
+      "Worked with multi-table transaction relationships to account for how financial postings are represented across the core banking database.",
+      "Built reporting queries for interest accruals, currency processing, loan portfolio analysis and AML-related investigations.",
+      "Applied query optimisation and PL/SQL improvements with attention to execution efficiency and production database impact.",
+      "Used JasperReports and MRT to deliver operational reporting outputs."
     ],
-    stack: ["Oracle SQL", "PL/SQL", "JASPER", "MRT", "Finacle"],
-    status: "Delivered in a production banking environment.",
+    stack: [
+      "Infosys Finacle",
+      "Oracle Database",
+      "Oracle SQL",
+      "PL/SQL",
+      "JasperReports",
+      "MRT"
+    ],
+    status: "Delivered in production banking environments.",
+    links: []
   },
+
   {
     id: "rag",
-    title: "Self-hosted RAG knowledge system",
-    context: "Applied AI, document retrieval",
+    title: "Self-Hosted RAG Knowledge System",
+    context: "Applied AI · Retrieval-Augmented Generation · Local Infrastructure",
     summary:
-      "A local retrieval-augmented generation stack for asking grounded questions over private documents without sending data to external APIs.",
+      "A locally hosted document question-answering system that combines vector retrieval with language model inference, allowing users to query private knowledge sources without depending on external AI APIs.",
     problem:
-      "Teams with sensitive documents need usable question answering without relying on cloud model providers or opaque orchestration frameworks.",
+      "General-purpose language models do not automatically have access to an organisation's private documents. Sending that information to external model providers may also introduce data governance and infrastructure constraints. The system explores a self-hosted approach to document-grounded question answering.",
     approach:
-      "Docker Compose runs Ollama for generation and embeddings, Qdrant for vector search, and a FastAPI service behind a small JavaScript frontend. Ingestion, chunking, embedding, similarity search and answer generation are written directly.",
-    decisions: [
-      "Built retrieval from first principles rather than adopting LangChain or LlamaIndex, keeping each stage inspectable.",
-      "Used mistral:7b for generation and nomic-embed-text for embeddings through Ollama to keep the stack self-hosted.",
-      "Kept deployment to a single docker compose up with no external API dependency.",
+      "Built a retrieval pipeline around Ollama, Qdrant and FastAPI. Documents are processed into chunks, converted into embeddings and indexed for similarity search. At query time, relevant content is retrieved and passed into a locally hosted language model to generate a context-grounded response. A JavaScript frontend provides the user-facing interface.",
+    highlights: [
+      "Implemented document ingestion, text chunking, embedding generation and vector indexing.",
+      "Connected Ollama to handle local embedding generation and language model inference.",
+      "Used Qdrant to store document vectors and retrieve relevant context through similarity search.",
+      "Developed the retrieval and generation workflow directly rather than relying on LangChain or LlamaIndex.",
+      "Containerised the application services with Docker Compose to simplify local deployment.",
+      "Kept document processing, retrieval and generation stages independently inspectable."
     ],
-    stack: ["Ollama", "Qdrant", "FastAPI", "Docker", "JavaScript"],
+    stack: [
+      "Python",
+      "FastAPI",
+      "Ollama",
+      "Qdrant",
+      "Docker",
+      "JavaScript",
+      "Mistral 7B",
+      "nomic-embed-text"
+    ],
     status: "Working local implementation.",
+    links: [
+      // Add the actual repository URL when ready.
+      // { label: "GitHub", url: "https://github.com/HarunMuriuki/your-repository" }
+    ]
   },
+
   {
     id: "graphrag",
-    title: "Graph RAG system",
-    context: "Graph retrieval, applied AI",
+    title: "GraphRAG Knowledge Retrieval System",
+    context: "Graph Engineering · Applied AI · Relationship-Aware Retrieval",
     summary:
-      "A self-hosted Docker pipeline that combines graph and vector retrieval for domains where meaning sits in relationships as much as text.",
+      "A self-hosted retrieval architecture combining knowledge graphs, vector search and language models to answer questions that require understanding relationships between entities rather than relying on document similarity alone.",
     problem:
-      "Vector search alone misses connections between entities. Questions about linked records need traversal as well as semantic similarity.",
+      "Traditional vector retrieval is effective at finding semantically similar passages, but similarity alone does not always capture how entities, events and records are connected. Questions involving multiple related entities can require following relationships across a wider information network.",
     approach:
-      "The pipeline pairs a graph store with a vector store and combines both retrieval paths before generation, all running locally in containers with open-source models.",
-    decisions: [
-      "Combined graph traversal and vector retrieval instead of treating them as separate systems.",
-      "Kept models and data stores self-hosted so the pipeline can run inside restricted environments.",
+      "Designed a retrieval pipeline combining Neo4j graph storage, Qdrant vector search and locally hosted language models through Ollama. The system uses semantic retrieval to identify relevant information and graph traversal to explore connected entities and relationships before generating a response.",
+    highlights: [
+      "Modelled interconnected information as entities and relationships in Neo4j.",
+      "Combined vector similarity search with graph-based retrieval to provide complementary retrieval paths.",
+      "Used graph traversal to explore connected records and relationships beyond the initial semantic search results.",
+      "Integrated locally hosted language models into the retrieval and response-generation workflow.",
+      "Designed the services to run in a self-hosted Docker environment.",
+      "Explored graph retrieval for domains where context is distributed across connected records."
     ],
-    stack: ["Neo4j", "Qdrant", "Ollama", "Docker", "Python"],
-    status: "Self-hosted implementation for relationship-heavy data.",
+    stack: [
+      "Neo4j",
+      "Cypher",
+      "Qdrant",
+      "Ollama",
+      "Python",
+      "Docker",
+      "GraphRAG"
+    ],
+    status: "Self-hosted implementation.",
+    links: [
+      // Add the actual repository URL when ready.
+      // { label: "GitHub", url: "https://github.com/HarunMuriuki/your-repository" }
+    ]
   },
- 
-   {
+
+  {
     id: "ticketing",
-    title: "Event ticket booking system",
-    context: "Full-stack product",
+    title: "Event Ticket Booking Platform",
+    context: "Full-Stack Engineering · API Development · Web Applications",
     summary:
-      "A ticketing platform with authentication, event management and booking workflows, built with a Go API and a React frontend.",
+      "A full-stack event ticket booking application built with a Go backend and React frontend, covering event management, user authentication and booking workflows.",
     problem:
-      "Event organisers need a straightforward way to publish events and manage bookings while attendees need a clear booking flow.",
+      "Event booking platforms need to support two distinct user journeys: organisers managing events and attendees discovering events and making bookings. These workflows require a clear frontend experience backed by consistent API and application logic.",
     approach:
-      "Designed the data model and REST API in Go, then built the React interface for organisers and attendees around authentication, event management and booking.",
-    decisions: [
-      "Separated the API and frontend so each could be developed and tested independently.",
+      "Designed and implemented a Go REST API and a React frontend. Structured the application around separate backend and frontend components, with API endpoints supporting authentication, event management and booking operations.",
+    highlights: [
+      "Designed the backend application structure and data model around event and booking workflows.",
+      "Implemented REST API functionality in Go.",
+      "Developed the React frontend for organiser and attendee interactions.",
+      "Separated frontend and backend responsibilities to support independent development and testing.",
+      "Connected user-facing workflows to backend API functionality."
     ],
-    stack: ["Go", "React", "REST", "Authentication"],
+    stack: [
+      "Go",
+      "React",
+      "JavaScript",
+      "REST APIs",
+      "Authentication"
+    ],
     status: "Completed full-stack build.",
+    links: [
+      // Add the actual repository URL when ready.
+      // { label: "GitHub", url: "https://github.com/HarunMuriuki/your-repository" }
+    ]
   },
+
   {
     id: "attendance",
-    title: "Attendance tracking system",
-    context: "Computer vision",
+    title: "Computer Vision Attendance System",
+    context: "Computer Vision · Python · Academic Engineering",
     summary:
-      "A Python facial-recognition attendance system built as a university project and recognised as the best project in its cohort.",
+      "A Python-based facial recognition attendance application developed as a university project, recognised as the best project in its cohort.",
     problem:
-      "Manual roll call is slow and easy to manipulate. The project explored automated attendance capture from a camera feed.",
+      "Manual attendance processes can be time-consuming and depend on manual identification and recording. The project explored how computer vision could be used to automate identity recognition and attendance capture.",
     approach:
-      "Built an end-to-end Python application that detects and recognises faces and records attendance against the class roster.",
-    decisions: [
-      "Used Python and computer vision libraries to keep the prototype approachable and testable.",
+      "Developed a Python application that uses camera input and computer vision techniques to detect and recognise faces, then records attendance against a class roster.",
+    highlights: [
+      "Developed an end-to-end attendance application using Python.",
+      "Applied computer vision techniques to detect and recognise faces from camera input.",
+      "Connected recognition results to attendance recording against a class roster.",
+      "Explored the integration of camera input, recognition logic and application-level attendance records.",
+      "Received recognition as the best project in the university cohort."
     ],
-    stack: ["Python", "OpenCV", "Computer vision"],
-    status: "Completed. Awarded best project in the university cohort.",
+    stack: [
+      "Python",
+      "OpenCV",
+      "Computer Vision",
+      "Facial Recognition"
+    ],
+    status: "Completed · Best project in university cohort.",
+    links: []
   }
 ];
 
@@ -129,7 +205,7 @@ export default function Projects() {
             className="flex h-full flex-col border border-paper/15 bg-night/80 p-5"
           >
             <p className="text-[12px] text-coral/90">{p.context}</p>
-            <h4 className="mt-1.5 min-h-[3.25rem] font-serif text-[22px] font-medium leading-[1.15] text-paper">
+            <h4 className="mt-1.5 min-h-[3.25rem] font-sans text-[22px] font-medium leading-[1.15] text-paper">
               {p.title}
             </h4>
             <p className="mt-2 line-clamp-3 min-h-[4.5rem] text-[14px] leading-relaxed text-paper/60">
@@ -197,7 +273,7 @@ export default function Projects() {
               </div>
               <h3
                 id="case-title"
-                className="mt-2 font-serif text-3xl font-medium leading-tight text-paper sm:text-4xl"
+                className="mt-2 font-serif text-2xl font-black leading-tight text-paper sm:text-4xl"
               >
                 {selected.title}
               </h3>
@@ -217,16 +293,16 @@ export default function Projects() {
                 </div>
                 <div>
                   <h4 className="font-calibri text-lg font-medium text-paper">
-                    Engineering decisions
+                    Project highlights
                   </h4>
                   <ul className="mt-2 space-y-2">
-                    {selected.decisions.map((d) => (
+                    {selected.highlights.map((highlight) => (
                       <li
-                        key={d}
+                        key={highlight}
                         className="flex gap-3 text-[14px] leading-relaxed text-paper/65"
                       >
                         <span aria-hidden className="mt-[10px] h-px w-3 shrink-0 bg-sun" />
-                        {d}
+                        {highlight}
                       </li>
                     ))}
                   </ul>
@@ -245,6 +321,26 @@ export default function Projects() {
                     </p>
                   </div>
                 </div>
+                {selected.links.length > 0 && (
+                  <div className="border-t border-paper/10 pt-4">
+                    <h4 className="font-calibri text-lg font-medium text-paper">
+                      Project links
+                    </h4>
+                    <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+                      {selected.links.map((link) => (
+                        <a
+                          key={`${link.label}-${link.url}`}
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[13px] text-coral underline decoration-coral/40 underline-offset-4 hover:decoration-coral"
+                        >
+                          {link.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </motion.div>
           </motion.div>

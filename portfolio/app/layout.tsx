@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Public_Sans } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Public_Sans } from "next/font/google";
 import "./globals.css";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -7,6 +7,13 @@ const cormorantGaramond = Cormorant_Garamond({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-cormorant-garamond",
+  display: "swap",
+});
+
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cinzel",
   display: "swap",
 });
 
@@ -32,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorantGaramond.variable} ${publicSans.variable}`}>
+    <html lang="en" className={`${cormorantGaramond.variable} ${cinzel.variable} ${publicSans.variable}`}>
       <body className="bg-night font-sans text-paper">
         <div className="grain" aria-hidden />
         {children}

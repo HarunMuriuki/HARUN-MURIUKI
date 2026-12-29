@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import SystemDiagram from "@/components/SystemDiagram";
 import Projects from "@/components/Projects";
 import CopyEmail from "@/components/CopyEmail";
+import ContactForm from "@/components/ContactForm";
 
 
 const expertise = [
@@ -369,7 +370,7 @@ export default function Home() {
           {/* Experience */}
           <section id="experience" className="border-t border-paper/10">
             <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-              <h2 className="border-b border-paper/15 pb-0 font-serif text-2xl font-medium leading-none text-paper">
+              <h2 className="border-b border-paper/15 pb-0 font-cinzel text-2xl font-medium leading-none text-paper">
                 Professional experience
               </h2>
               <div>
@@ -379,7 +380,7 @@ export default function Home() {
                     className="grid gap-4 border-b border-paper/10 py-10 md:grid-cols-[210px_minmax(0,1fr)]  md:gap-10"
                   >
                     <div>
-                      <h3 className="font-sans text-xl font-bold leading-snug text-paper">
+                      <h3 className="font-cinzel text-xl font-bold leading-snug text-paper">
                         {job.org}
                       </h3>
                       <p className="mt-1 text-[13px] text-paper/45">
@@ -390,10 +391,10 @@ export default function Home() {
                       )}
                     </div>
                     <div>
-                      <h3 className="font-sans text-[15px] font-semibold text-coral">
+                      <h3 className="font-cinzel text-[15px] font-semibold text-coral">
                         {job.role}
                       </h3>
-                      {"engagements" in job ? (
+                      {"engagements" in job && job.engagements ? (
                         <div className="mt-4 space-y-6">
                           {job.engagements.map((engagement) => (
                             <section
@@ -401,7 +402,7 @@ export default function Home() {
                               className="border-l border-paper/15 pl-4 sm:pl-5 " 
                             >
                               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                                <h4 className="font-sans text-lg text-paper underline font-black" >
+                                <h4 className="font-calibri text-lg font-semibold tracking-wide text-coral">
                                   {engagement.client}
                                 </h4>
                                 <p className="text-[12px] text-paper/45">
@@ -425,7 +426,7 @@ export default function Home() {
                             </section>
                           ))}
                         </div>
-                      ) : "projects" in job ? (
+                      ) : "projects" in job && job.projects ? (
                         <div className="mt-4 space-y-6">
                           {job.projects.map((project) => (
                             <section
@@ -433,7 +434,7 @@ export default function Home() {
                               className="border-l border-paper/15 pl-4 sm:pl-5"
                             >
                               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                                <h4 className="font-sans text-lg font-medium text-paper">
+                                <h4 className="font-cinzel text-lg font-medium text-paper">
                                   {project.client}
                                 </h4>
                                 <p className="text-[12px] text-paper/45">
@@ -497,11 +498,13 @@ export default function Home() {
 
           {/* About */}
           <section id="about" className="border-t border-paper/10">
-            <div className="mx-auto grid max-w-6xl gap-6 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
-              <h2 className="font-serif text-2xl font-medium text-paper">
-                About
+            <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+              <h2 className="border-b border-paper/15 pb-0 font-cinzel text-2xl font-medium leading-none text-paper">
+                About Harun
               </h2>
-              <div className="max-w-[68ch] space-y-4 text-[16px] leading-[1.7] text-paper/70">
+              <div className="mt-8 grid gap-6 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
+                <div aria-hidden="true" className="hidden lg:block" />
+                <div className="max-w-[68ch] space-y-4 text-[16px] leading-[1.7] text-paper/70">
                 <p>
                   My work is rooted in enterprise software engineering,
                   particularly the systems that underpin financial institutions.
@@ -549,17 +552,20 @@ export default function Home() {
                     </p>
                   </div>
                 </div>
+                </div>
               </div>
             </div>
           </section>
 
           {/* Expertise */}
           <section id="expertise" className="border-t border-paper/10">
-            <div className="mx-auto grid max-w-6xl gap-6 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
-              <h2 className="font-serif text-2xl font-medium text-paper">
+            <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+              <h2 className="border-b border-paper/15 pb-0 font-cinzel text-2xl font-medium leading-none text-paper">
                 Engineering expertise
               </h2>
-              <div>
+              <div className="mt-8 grid gap-6 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
+                <div aria-hidden="true" className="hidden lg:block" />
+                <div>
                 {expertise.map((group) => (
                   <div
                     key={group.title}
@@ -567,7 +573,7 @@ export default function Home() {
                   >
                     <div className="grid gap-4 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10">
                       <div>
-                        <h3 className="font-serif text-xl font-medium text-paper">
+                        <h3 className="font-cinzel text-xl font-medium text-paper">
                           {group.title}
                         </h3>
                         <p className="mt-2 text-[14px] leading-relaxed text-paper/55">
@@ -578,7 +584,7 @@ export default function Home() {
                         <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
                           {group.capabilities.map((capability) => (
                             <article key={capability.title}>
-                              <h4 className="font-sans text-[14px] font-medium text-paper/90">
+                              <h4 className="font-calibri underline text-[14px] font-bold text-paper/90">
                                 {capability.title}
                               </h4>
                               <p className="mt-1.5 text-[13px] leading-relaxed text-paper/55">
@@ -603,6 +609,7 @@ export default function Home() {
                     </div>
                   </div>
                 ))}
+                </div>
               </div>
             </div>
           </section>
@@ -611,16 +618,15 @@ export default function Home() {
           <section id="projects" className="border-t border-paper/10">
             <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
               <div className="grid gap-6 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
+                <h2 className="col-span-full border-b border-paper/15 pb-0 font-cinzel text-2xl font-medium leading-none text-paper">
+                  Selected projects
+                </h2>
                 <div>
-                  <h2 className="font-serif text-2xl font-medium text-paper">
-                    Selected projects
-                  </h2>
                   <p className="mt-3 text-[14px] leading-relaxed text-paper/55">
                     Case notes on systems I have designed or built, including
                     the problem, architecture and current status.
                   </p>
                 </div>
-
                 <div>
                   {/* Featured case study */}
                   <article className="border border-paper/15 bg-night/70 p-5 sm:p-8">
@@ -635,7 +641,7 @@ export default function Home() {
                     <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
                       <div className="space-y-7">
                         <div>
-                          <h4 className="font-sans text-xl font-medium text-paper">
+                          <h4 className="font-cinzel text-xl font-medium text-paper">
                             The problem
                           </h4>
                           <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-paper/65">
@@ -647,7 +653,7 @@ export default function Home() {
                           </p>
                         </div>
                         <div>
-                          <h4 className="font-sans text-xl font-medium text-paper">
+                          <h4 className="font-cinzel text-xl font-medium text-paper">
                             Architecture
                           </h4>
                           <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-paper/65">
@@ -661,7 +667,7 @@ export default function Home() {
                           </p>
                         </div>
                         <div>
-                          <h4 className="font-sans text-xl font-medium text-paper">
+                          <h4 className="font-cinzel text-xl font-medium text-paper">
                             Engineering decisions
                           </h4>
                           <ul className="mt-2 space-y-2.5">
@@ -685,7 +691,7 @@ export default function Home() {
                           </ul>
                         </div>
                         <div>
-                          <h4 className="font-sans text-xl font-medium text-paper">
+                          <h4 className="font-cinzel text-xl font-medium text-paper">
                             Implementation and status
                           </h4>
                           <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-paper/65">
@@ -702,7 +708,7 @@ export default function Home() {
                       <div className="space-y-6">
                         <SystemDiagram />
                         <div className="border border-paper/15 bg-night/70 px-5 py-5">
-                          <h4 className="font-sans text-lg font-medium text-paper">
+                          <h4 className="font-cinzel text-lg font-medium text-paper">
                             Technology
                           </h4>
                           <p className="mt-2 text-[14px] leading-relaxed text-paper/60">
@@ -715,7 +721,7 @@ export default function Home() {
                   </article>
 
                   <div className="mt-14">
-                    <h3 className="font-serif text-2xl font-medium text-paper">
+                    <h3 className="font-cinzel text-2xl font-medium text-paper">
                       Other Projects
                     </h3>
                     <p className="mt-2 text-[14px] leading-relaxed text-paper/55">
@@ -734,35 +740,41 @@ export default function Home() {
 
           {/* Contact */}
           <section id="contact" className="border-t border-paper/10">
-            <div className="mx-auto grid max-w-6xl gap-6 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
-              <h2 className="font-serif text-2xl font-medium text-paper">
-                Contact
+            <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+              <h2 className="border-b border-paper/15 pb-0 font-cinzel text-3xl font-medium leading-none text-paper sm:text-4xl">
+                Let’s talk
               </h2>
-              <div>
-                <p className="max-w-[52ch] font-serif text-[clamp(1.5rem,3vw,2.1rem)] leading-snug text-paper">
-                  If you are working on core banking, fintech infrastructure or
-                  applied AI systems, I would be glad to talk.
-                </p>
-                <div className="mt-6">
-                  <CopyEmail />
+              <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+                <div>
+                  <p className="mt-4 max-w-[40ch] text-[15px] leading-relaxed text-paper/65">
+                    Have a project or opportunity in core banking, fintech,
+                    applied AI or software engineering? Send me a note.
+                  </p>
+                  <div className="mt-6">
+                    <CopyEmail />
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+                    <a
+                      href="https://github.com/HarunMuriuki"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-paper/65 underline decoration-paper/20 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper"
+                    >
+                      GitHub
+                    </a>
+                    <a
+                      href="https://linkedin.com/in/harun-njihia"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-paper/65 underline decoration-paper/20 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper"
+                    >
+                      LinkedIn
+                    </a>
+                  </div>
                 </div>
-                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-                  <a
-                    href="https://github.com/HarunMuriuki"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-paper/75 underline decoration-paper/25 underline-offset-4 hover:text-paper hover:decoration-paper"
-                  >
-                    github.com/HarunMuriuki
-                  </a>
-                  <a
-                    href="https://linkedin.com/in/harun-njihia"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-paper/75 underline decoration-paper/25 underline-offset-4 hover:text-paper hover:decoration-paper"
-                  >
-                    linkedin.com/in/harun-njihia
-                  </a>
+
+                <div className="border-t border-paper/10 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+                  <ContactForm />
                 </div>
               </div>
             </div>
@@ -770,9 +782,33 @@ export default function Home() {
         </main>
 
         <footer className="border-t border-paper/10">
-          <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-5 py-6 text-[13px] text-paper/40 sm:px-8">
-            <span>Harun Njihia Muriuki</span>
-            <span>Nairobi, Kenya</span>
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-4 text-[12px] text-paper/40 sm:px-8">
+            <span>© {new Date().getFullYear()} Harun Njihia Muriuki</span>
+            <div className="flex items-center gap-4">
+              <span>Built in Nairobi, Kenya.</span>
+              <a
+                href="https://github.com/HarunMuriuki"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub profile"
+                className="text-paper/45 transition-colors hover:text-paper"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.7 2.32 3.27 1.64.1-.72.4-1.21.72-1.49-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.71.78 1.15 1.78 1.15 3 0 4.29-2.6 5.23-5.09 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+                </svg>
+              </a>
+              <a
+                href="https://linkedin.com/in/harun-njihia"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn profile"
+                className="text-paper/45 transition-colors hover:text-paper"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+                  <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.7H4.98V9.2h2.95v9.5ZM6.46 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42ZM19.02 18.7h-2.94v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7H9.82V9.2h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.56 1.96 3.56 4.5v5.22Z" />
+                </svg>
+              </a>
+            </div>
           </div>
         </footer>
       </div>
