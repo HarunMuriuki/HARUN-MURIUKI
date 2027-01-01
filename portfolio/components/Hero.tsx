@@ -425,7 +425,7 @@ export default function Hero() {
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
           <a
             href="#projects"
-            className="rounded-sm border border-coral bg-coral px-4 py-2.5 font-medium text-night transition-colors hover:bg-paper hover:border-paper"
+            className="rounded-sm border border-coral bg-coral px-4 py-2.5 font-medium text-night transition-colors hover:bg-orange-600 hover:border-orange-600 sm:px-5 sm:py-3"
           >
             View selected work
           </a>
@@ -436,10 +436,10 @@ export default function Hero() {
              
             className="text-paper/75 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper"
           >
-                        <div className=" flex gap-4">
+                        <div className=" flex gap-3">
 
             GitHub
-               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 mt-1 fill-current">
                   <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.7 2.32 3.27 1.64.1-.72.4-1.21.72-1.49-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.71.78 1.15 1.78 1.15 3 0 4.29-2.6 5.23-5.09 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
                 </svg>
                 </div>
@@ -450,9 +450,9 @@ export default function Hero() {
             rel="noreferrer"
             className="text-paper/75 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper"
           >
-            <div className=" flex gap-4">
+            <div className=" flex gap-3">
             LinkedIn
-             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 mt-1 fill-current">
                   <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.7H4.98V9.2h2.95v9.5ZM6.46 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42ZM19.02 18.7h-2.94v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7H9.82V9.2h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.56 1.96 3.56 4.5v5.22Z" />
                 </svg>
                 </div>

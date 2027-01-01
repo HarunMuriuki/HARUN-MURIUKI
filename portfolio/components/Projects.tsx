@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 type ProjectLink = {
-  label: "GitHub" | "Live Demo" | "Documentation" | "Case Study";
+  label: string;
   url: string;
 };
 

@@ -5,6 +5,7 @@ import SystemDiagram from "@/components/SystemDiagram";
 import Projects from "@/components/Projects";
 import CopyEmail from "@/components/CopyEmail";
 import ContactForm from "@/components/ContactForm";
+import SectionDrop from "@/components/SectionDrop";
 
 const expertise = [
   {
@@ -59,8 +60,6 @@ const expertise = [
       "Unix Shell",
     ],
   },
-
-  ,
   {
     title: "Software & Full-Stack Engineering",
     intro:
@@ -365,6 +364,7 @@ export default function Home() {
           <Hero />
 
           {/* Experience */}
+          <SectionDrop>
           <section id="experience" className="border-t border-paper/10">
             <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
               <h2 className="border-b border-paper/15 pb-0 font-cinzel text-2xl font-medium leading-none text-paper">
@@ -492,8 +492,10 @@ export default function Home() {
               </div>
             </div>
           </section>
+          </SectionDrop>
 
           {/* About */}
+          <SectionDrop>
           <section id="about" className="border-t border-paper/10">
             <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
               <h2 className="border-b border-paper/15 pb-0 font-cinzel text-2xl font-medium leading-none text-paper">
@@ -505,7 +507,7 @@ export default function Home() {
                   <p>
                     My work is rooted in enterprise software engineering,
                     particularly the systems that underpin financial
-                    institutions. At E&amp;M Technology House, I work with
+                    institutions. I work with
                     Infosys Finacle across banking engagements in Kenya and
                     Uganda, supporting core banking applications and their
                     surrounding infrastructure. This involves working across
@@ -554,8 +556,10 @@ export default function Home() {
               </div>
             </div>
           </section>
+          </SectionDrop>
 
           {/* Expertise */}
+          <SectionDrop>
           <section id="expertise" className="border-t border-paper/10">
             <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
               <h2 className="border-b border-paper/15 pb-0 font-cinzel text-2xl font-medium leading-none text-paper">
@@ -614,8 +618,10 @@ export default function Home() {
               </div>
             </div>
           </section>
+          </SectionDrop>
 
           {/* Projects */}
+          <SectionDrop>
           <section id="projects" className="border-t border-paper/10">
             <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
               <div className="grid gap-6 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
@@ -751,8 +757,10 @@ export default function Home() {
               </div>
             </div>
           </section>
+          </SectionDrop>
 
           {/* Contact */}
+          <SectionDrop>
           <section id="contact" className="border-t border-paper/10">
             <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
               <h2 className="border-b border-paper/15 pb-0 font-cinzel text-3xl font-medium leading-none text-paper sm:text-4xl">
@@ -793,6 +801,7 @@ export default function Home() {
               </div>
             </div>
           </section>
+          </SectionDrop>
         </main>
 
         <footer className="border-t border-paper/10">
