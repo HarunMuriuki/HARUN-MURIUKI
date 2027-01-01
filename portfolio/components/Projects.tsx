@@ -22,103 +22,221 @@ type Project = {
 };
 
 const projects: Project[] = [
+  
   {
-    id: "finacle-reporting",
-    title: "Finacle SQL & PL/SQL Reporting",
-    context: "Core Banking · Financial Data · Production Reporting",
+    id: "aml-regulatory-reporting",
+    title: "AML, goAML & CBK Regulatory Reporting",
+    context: "AML/CFT · Financial Crime · CBK Regulatory Reporting · Oracle SQL/PLSQL",
     summary:
-      "A collection of Oracle SQL and PL/SQL reporting solutions developed around Infosys Finacle, supporting banking operations, financial analysis, compliance reporting and transaction investigations.",
+      "Developed extensive Oracle SQL and PL/SQL reporting solutions supporting financial institutions' AML/CFT obligations to Kenya's Financial Reporting Centre (FRC), alongside a broad range of Central Bank of Kenya (CBK) regulatory, prudential, financial and management reporting requirements. This work combined transaction-level analysis, customer and account data investigation, regulatory data extraction and structured report generation using the Infosys Finacle core banking database.",
     problem:
-      "Core banking reporting requires more than retrieving records. Financial transactions can span multiple related tables, contain different posting components and involve currency or product-specific rules. Reports must accurately represent this data while remaining practical to execute against a live banking database.",
+      "Financial institutions must identify, analyse and report relevant financial activity in accordance with regulatory requirements. This requires accurate extraction and interpretation of customer, account and transaction information across complex core banking data structures. AML reporting adds the challenge of analysing transaction patterns and customer activity, while CBK reporting requires consistent financial classification, reconciliation, validation and reporting across multiple returns and reporting periods.",
     approach:
-      "Developed SQL queries, PL/SQL routines and stored procedures using the Finacle data model. Reporting work covered interest accruals, AML-related investigations, multi-currency transactions, loan portfolios and duplicate detection. Delivered reports through JasperReports and MRT.",
+      "Developed Oracle SQL queries, PL/SQL routines and stored procedures using the Finacle data model to extract, analyse, transform and structure banking information for regulatory reporting. Prioritised FRC goAML reporting requirements, developing solutions for suspicious transaction, suspicious activity, cash transaction and annual compliance reporting. Also developed a broad suite of CBK regulatory and prudential reports, including BSM returns, GDI-related datasets, BSA submissions, Top 50 Largest Borrowers and loan portfolio reporting. Delivered additional financial, management, operational and AML investigation reports using JasperReports and MRT.",
     highlights: [
-      "Developed reporting logic around Finacle account, transaction, posting and product data structures.",
-      "Worked with multi-table transaction relationships to account for how financial postings are represented across the core banking database.",
-      "Built reporting queries for interest accruals, currency processing, loan portfolio analysis and AML-related investigations.",
-      "Applied query optimisation and PL/SQL improvements with attention to execution efficiency and production database impact.",
-      "Used JasperReports and MRT to deliver operational reporting outputs."
+      "Developed FRC goAML reporting solutions covering Suspicious Transaction Reports (STRs), Suspicious Activity Reports (SARs), Cash Transaction Reports (CTRs) and Annual Compliance Reports (ACRs).",
+      "Developed CBK regulatory reporting solutions covering Banking Supervision Monthly (BSM) returns and reporting requirements associated with the Granular Data Integration (GDI) initiative.",
+      "Developed reports supporting CBK submissions through the Bank Supervision Application (BSA), including prudential and supervisory reporting requirements.",
+      "Developed the CBK Top 50 Largest Borrowers report and loan-related regulatory reports covering loan classification, provisioning and loan performance.",
+      "Built financial and management reports covering balance sheet information, account balances, deposits, lending, interest accruals and financial positions.",
+      "Developed transaction-level reports for multi-currency processing, posting analysis, reconciliations, AML investigations and suspicious activity analysis.",
+      "Implemented reporting logic across complex relationships involving Finacle customer, account, transaction, posting, loan and product data structures.",
+      "Developed operational reports, exception reports, duplicate detection and other management information outputs.",
+      "Applied Oracle SQL and PL/SQL optimisation to improve query execution and reporting efficiency while considering production database impact.",
+      "Delivered report outputs through JasperReports and MRT."
     ],
     stack: [
       "Infosys Finacle",
       "Oracle Database",
       "Oracle SQL",
       "PL/SQL",
+      "goAML",
+      "FRC Regulatory Reporting",
+      "AML/CFT",
+      "CBK Regulatory Returns",
+      "BSM",
+      "GDI",
       "JasperReports",
       "MRT"
     ],
-    status: "Delivered in production banking environments.",
+    status: "Developed for banking regulatory and operational reporting environments.",
     links: []
   },
-
   {
-    id: "rag",
-    title: "Self-Hosted RAG Knowledge System",
-    context: "Applied AI · Retrieval-Augmented Generation · Local Infrastructure",
+    id: "finacle-core-crm-customizations",
+    title: "Finacle Core Banking & CRM Customizations",
+    context: "Core Banking · Finacle CRM · Application Customization · Banking Operations",
     summary:
-      "A locally hosted document question-answering system that combines vector retrieval with language model inference, allowing users to query private knowledge sources without depending on external AI APIs.",
+      "Worked on the configuration, customization and technical support of Infosys Finacle Core Banking and CRM applications, adapting banking functionality and application workflows to meet institution-specific operational requirements. The work covered core banking products, interest configurations, menus, screens, CRM functionality, database-level logic and application troubleshooting.",
     problem:
-      "General-purpose language models do not automatically have access to an organisation's private documents. Sending that information to external model providers may also introduce data governance and infrastructure constraints. The system explores a self-hosted approach to document-grounded question answering.",
+      "Banks rely on configurable core banking and CRM platforms to support their products, customer information, service processes and day-to-day operations. Standard application functionality often needs to be configured or extended to accommodate institution-specific products, operational procedures, customer management requirements and integration needs.",
     approach:
-      "Built a retrieval pipeline around Ollama, Qdrant and FastAPI. Documents are processed into chunks, converted into embeddings and indexed for similarity search. At query time, relevant content is retrieved and passed into a locally hosted language model to generate a context-grounded response. A JavaScript frontend provides the user-facing interface.",
+      "Worked across Finacle Core Banking and CRM application components, implementing configuration changes, customizations and technical fixes. Core banking work involved product and interest setup, menu and screen customization, backend SQL and PL/SQL analysis, and support for batch and EOD/BOD processes. CRM work involved adapting customer-related application functionality, screens and service workflows to align with bank-specific requirements. Supported testing, validation, troubleshooting and production issue resolution.",
     highlights: [
-      "Implemented document ingestion, text chunking, embedding generation and vector indexing.",
-      "Connected Ollama to handle local embedding generation and language model inference.",
-      "Used Qdrant to store document vectors and retrieve relevant context through similarity search.",
-      "Developed the retrieval and generation workflow directly rather than relying on LangChain or LlamaIndex.",
-      "Containerised the application services with Docker Compose to simplify local deployment.",
-      "Kept document processing, retrieval and generation stages independently inspectable."
+      "Configured and customized Finacle core banking products, interest setups, menus and application screens.",
+      "Worked on Finacle CRM customizations involving customer information management, application screens and service-related workflows.",
+      "Performed backend analysis using Oracle SQL and PL/SQL to investigate application behaviour, validate data and troubleshoot customization issues.",
+      "Worked with Finacle application components and related banking data structures to support operational and functional requirements.",
+      "Supported batch processing and EOD/BOD-related activities, including investigation and troubleshooting of processing issues.",
+      "Assisted with testing and validation of configuration changes, customizations and application fixes.",
+      "Investigated production incidents, performed root cause analysis and supported resolution of core banking and CRM application issues.",
+      "Worked across core banking and related application components, including CRM, FI, SVS and other Finacle services."
     ],
     stack: [
-      "Python",
-      "FastAPI",
-      "Ollama",
-      "Qdrant",
-      "Docker",
-      "JavaScript",
-      "Mistral 7B",
-      "nomic-embed-text"
+      "Infosys Finacle Core Banking",
+      "Finacle CRM",
+      "Oracle Database",
+      "Oracle SQL",
+      "PL/SQL",
+      "Finacle Configuration",
+      "Application Customization",
+      "Batch Processing",
+      "EOD/BOD"
     ],
-    status: "Working local implementation.",
-    links: [
-      // Add the actual repository URL when ready.
-      // { label: "GitHub", url: "https://github.com/HarunMuriuki/your-repository" }
-    ]
+    status: "Implemented and supported in banking application environments.",
+    links: []
   },
-
   {
-    id: "graphrag",
-    title: "GraphRAG Knowledge Retrieval System",
-    context: "Graph Engineering · Applied AI · Relationship-Aware Retrieval",
+    id: "digital-banking-integrations",
+    title: "Digital Banking & Enterprise Integrations",
+    context: "Internet Banking · Connect24 · API Integration · Banking Middleware",
     summary:
-      "A self-hosted retrieval architecture combining knowledge graphs, vector search and language models to answer questions that require understanding relationships between entities rather than relying on document similarity alone.",
+      "Contributed to digital banking and enterprise integration work involving Finacle Internet Banking, Connect24 (C24) and Newgen. Developed and worked with C24 integration scripts, ISO-based APIs, Newgen FIXML APIs and supporting scripts to facilitate communication and data exchange between banking applications and integrated systems.",
     problem:
-      "Traditional vector retrieval is effective at finding semantically similar passages, but similarity alone does not always capture how entities, events and records are connected. Questions involving multiple related entities can require following relationships across a wider information network.",
+      "Digital banking platforms and enterprise applications depend on reliable integration with core banking systems and other banking services. These integrations require correctly structured messages, API interactions, interface scripts and validation of data exchanged between connected applications.",
     approach:
-      "Designed a retrieval pipeline combining Neo4j graph storage, Qdrant vector search and locally hosted language models through Ollama. The system uses semantic retrieval to identify relevant information and graph traversal to explore connected entities and relationships before generating a response.",
+      "Worked on Finacle Internet Banking integration activities, developing and supporting Connect24 scripts and ISO API-related integration components. Also worked on Newgen integration through FIXML APIs and supporting scripts. The work involved implementing interface logic, handling structured banking messages, supporting API interactions and investigating integration issues across connected systems.",
     highlights: [
-      "Modelled interconnected information as entities and relationships in Neo4j.",
-      "Combined vector similarity search with graph-based retrieval to provide complementary retrieval paths.",
-      "Used graph traversal to explore connected records and relationships beyond the initial semantic search results.",
-      "Integrated locally hosted language models into the retrieval and response-generation workflow.",
-      "Designed the services to run in a self-hosted Docker environment.",
-      "Explored graph retrieval for domains where context is distributed across connected records."
+      "Participated in Finacle Internet Banking integration and related core banking connectivity activities.",
+      "Developed and supported Connect24 (C24) scripts for digital banking integration requirements.",
+      "Worked on ISO API-related integration components supporting communication between banking applications.",
+      "Developed and supported Newgen FIXML APIs and integration scripts.",
+      "Worked with structured banking messages and interface logic to support data exchange between integrated applications.",
+      "Supported integration testing, validation, troubleshooting and resolution of interface-related issues.",
+      "Investigated API and script execution issues across connected banking applications and supporting services."
     ],
     stack: [
-      "Neo4j",
-      "Cypher",
-      "Qdrant",
-      "Ollama",
-      "Python",
-      "Docker",
-      "GraphRAG"
+      "Infosys Finacle",
+      "Finacle Internet Banking",
+      "Connect24 (C24)",
+      "ISO APIs",
+      "Newgen",
+      "FIXML",
+      "API Integration",
+      "Integration Scripts"
     ],
-    status: "Self-hosted implementation.",
-    links: [
-      // Add the actual repository URL when ready.
-      // { label: "GitHub", url: "https://github.com/HarunMuriuki/your-repository" }
-    ]
-  },
+    status: "Delivered as part of banking digital channel and enterprise integration engagements.",
+    links: []
+  }
+
+,
+  
+{
+  id: "rag-graphrag",
+  title: "Self-Hosted Naive RAG & GraphRAG Knowledge System",
+  context: "Applied AI · Graph Engineering · Retrieval-Augmented Generation · Local Infrastructure",
+  summary:
+    "A self-hosted AI knowledge retrieval system combining vector search, knowledge graphs and locally hosted language models. Integrates document-grounded retrieval with relationship-aware graph traversal to answer questions across private documents and interconnected information without depending on external AI APIs.",
+  problem:
+    "Traditional language models lack direct access to private organisational knowledge, while conventional vector retrieval primarily identifies semantically similar content without necessarily capturing relationships between entities and records. The system explores a self-hosted architecture that combines semantic retrieval and graph traversal to provide contextually grounded answers involving both document content and interconnected information.",
+  approach:
+    "Built a retrieval architecture using Python, FastAPI, Ollama, Qdrant and Neo4j. Documents are processed into chunks, converted into embeddings and indexed in Qdrant for similarity search. Neo4j provides graph storage and Cypher-based traversal for exploring entities and their relationships. Retrieved document context and graph relationships are combined and passed to locally hosted language models for response generation. The services are independently structured and containerised using Docker Compose.",
+  highlights: [
+    "Implemented document ingestion, text chunking, embedding generation and vector indexing.",
+    "Integrated Ollama for locally hosted embedding generation and language model inference.",
+    "Used Qdrant for vector storage and semantic similarity retrieval.",
+    "Modelled interconnected information as entities and relationships in Neo4j using Cypher.",
+    "Combined vector similarity search with graph traversal to retrieve both relevant document passages and connected entity context.",
+    "Developed the retrieval and generation workflows directly without relying on LangChain or LlamaIndex.",
+    "Integrated graph-based and document-based context into LLM response generation.",
+    "Containerised the application services with Docker Compose for self-hosted deployment.",
+    "Designed independently inspectable ingestion, retrieval, graph traversal and generation components."
+  ],
+  stack: [
+    "Python",
+    "FastAPI",
+    "Neo4j",
+    "Cypher",
+    "Qdrant",
+    "Ollama",
+    "Docker",
+    "GraphRAG",
+    "RAG",
+    "Mistral 7B",
+    "nomic-embed-text"
+  ],
+  status: "Working self-hosted implementation.",
+  links: [
+    // Add the actual repository URL when ready.
+    { label: "GitHub", url: "https://github.com/HarunMuriuki/graphrag-app/tree/modelBM25" }
+  ]
+},
+
+
+{
+  id: "greenwise-travels",
+  title: "Greenwise Travels – Website & Digital Booking Platform",
+  context: "Full-Stack Development · Travel Technology · Business Automation",
+  summary:
+    "Engineered and deployed the Greenwise Travels website, building a digital platform for a Kenyan travel company offering tailor-made safaris, tours and travel services across Africa.",
+  problem:
+    "The business needed a professional digital presence to showcase its travel services, attract prospective customers and streamline enquiries and booking workflows.",
+  approach:
+    "Developed the frontend using Next.js and Tailwind CSS, with a Laravel backend. Built responsive interfaces and integrated lead capture and booking workflows to support customer enquiries, improve the booking pipeline and strengthen the company's online presence.",
+  highlights: [
+    "Engineered and deployed the website from frontend through backend integration.",
+    "Developed responsive interfaces for travel services, destinations and tour packages.",
+    "Implemented automated lead capture and booking workflows.",
+    "Improved application architecture and performance.",
+    "Worked on search visibility and digital campaign conversion."
+  ],
+  stack: [
+    "Next.js",
+    "React",
+    "Tailwind CSS",
+    "Laravel",
+    "PHP"
+  ],
+  status: "Deployed and accessible online.",
+  links: [
+    {
+      label: "Live Website",
+      url: "https://greenwisetravels.com/"
+    }
+  ]
+},
+
+{
+  id: "nakuja-project",
+  title: "Nakuja Project – IoT & Embedded Systems Engineering",
+  context: "Engineering Internship · IoT · Embedded Systems · Hardware Development",
+  summary:
+    "Contributed to the development of IoT-enabled rockets during an engineering internship at Nakuja Project, a JKUAT-based aerospace and rocketry initiative.",
+  problem:
+    "The project focused on developing indigenous rocketry capabilities through practical engineering, hardware development and the integration of electronic and embedded systems.",
+  approach:
+    "Participated in rocket development activities involving embedded systems and PCB fabrication, applying engineering and computing concepts to hardware development and IoT-based systems.",
+  highlights: [
+    "Contributed to the design and development of IoT-enabled rockets.",
+    "Worked with embedded systems and electronic hardware.",
+    "Gained practical experience in PCB fabrication and hardware integration.",
+    "Participated in an engineering project whose rockets were successfully launched in Isiolo."
+  ],
+  stack: [
+    "Embedded Systems",
+    "Internet of Things (IoT)",
+    "PCB Fabrication",
+    "Electronics",
+    "Hardware Engineering"
+  ],
+  status: "Engineering internship completed · September 2023 – January 2024.",
+  links: [
+    {
+      label: "Nakuja Project",
+      url: "https://nakujaproject.com/"
+    }
+  ]
+},
 
   {
     id: "ticketing",
@@ -147,7 +265,7 @@ const projects: Project[] = [
     status: "Completed full-stack build.",
     links: [
       // Add the actual repository URL when ready.
-      // { label: "GitHub", url: "https://github.com/HarunMuriuki/your-repository" }
+      { label: "GitHub", url: "https://github.com/HarunMuriuki/Go-Ticketing-System" }
     ]
   },
 
@@ -205,7 +323,7 @@ export default function Projects() {
             className="flex h-full flex-col border border-paper/15 bg-night/80 p-5"
           >
             <p className="text-[12px] text-coral/90">{p.context}</p>
-            <h4 className="mt-1.5 min-h-[3.25rem] font-sans text-[22px] font-medium leading-[1.15] text-paper">
+            <h4 className="mt-1.5 min-h-[3.25rem] font-calibri text-[20px] font-bold leading-[1.15] text-paper">
               {p.title}
             </h4>
             <p className="mt-2 line-clamp-3 min-h-[4.5rem] text-[14px] leading-relaxed text-paper/60">

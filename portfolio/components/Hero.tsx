@@ -118,7 +118,9 @@ function Sticker({
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sizeRef = useRef({ w: 90, h: 30 });
-  const dragRef = useRef<{ id: number; offX: number; offY: number } | null>(null);
+  const dragRef = useRef<{ id: number; offX: number; offY: number } | null>(
+    null,
+  );
   const [dragging, setDragging] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -238,7 +240,11 @@ function Sticker({
   );
 }
 
-function IdCard({ constraints }: { constraints: RefObject<HTMLDivElement | null> }) {
+function IdCard({
+  constraints,
+}: {
+  constraints: RefObject<HTMLDivElement | null>;
+}) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const reduce = useReducedMotion();
@@ -291,12 +297,17 @@ function IdCard({ constraints }: { constraints: RefObject<HTMLDivElement | null>
       </div>
 
       <div className="mt-3 grid h-20 place-items-center border border-paper/15 bg-night sm:h-28">
-        <span className="font-cinzel text-5xl leading-none text-paper sm:text-6xl">HM</span>
+        {/* <span className="font-cinzel text-5xl leading-none text-paper sm:text-6xl">HM</span> */}
+        <img
+          src="/images/hnImage_Upld2.jpg"
+          alt="Harun Muriuki logo"
+          className="h-full w-full object-contain"
+        />
       </div>
 
       <div className="mt-3">
-        <div className="font-cinzel text-small leading-none text-paper sm:text-xl">
-          Harun Muriuki
+        <div className="font-cinzel text-small leading-none text-black sm:text-xl">
+          HM
         </div>
         <div className="mt-1.5 text-[11px] leading-relaxed text-paper/55 sm:text-[12px]">
           Finacle Engineer &amp; Software Developer
@@ -306,7 +317,9 @@ function IdCard({ constraints }: { constraints: RefObject<HTMLDivElement | null>
       </div>
 
       <div className="mt-3 flex items-center justify-between border-t border-paper/10 pt-3 text-[11px]">
-        <span className="text-paper/45">Core banking, applied AI, graph systems</span>
+        <span className="text-paper/45">
+          Core banking, applied AI, graph systems
+        </span>
         <span className="text-coral">Drag</span>
       </div>
     </motion.div>
@@ -320,10 +333,12 @@ export default function Hero() {
   const [started, setStarted] = useState(false);
   const [fieldSize, setFieldSize] = useState({ w: 0, h: 0 });
   // slotOf[stickerIndex] = slot index. Starts in order around the orbit.
-  const [slotOf, setSlotOf] = useState<number[]>(() => stickers.map((_, i) => i));
+  const [slotOf, setSlotOf] = useState<number[]>(() =>
+    stickers.map((_, i) => i),
+  );
   const orbitSlots = useMemo(
     () => buildOrbitSlots(stickers.length, fieldSize.w, fieldSize.h),
-    [fieldSize]
+    [fieldSize],
   );
 
   useEffect(() => {
@@ -403,8 +418,8 @@ export default function Hero() {
         <p className="mt-4 max-w-[54ch] text-[clamp(0.875rem,2.8vw,1rem)] leading-[1.65] text-paper/70">
           I’m particularly interested in the intersection of established
           enterprise infrastructure and emerging AI architectures — connecting
-          reliable transactional systems with intelligent applications that
-          make organisational data more useful.
+          reliable transactional systems with intelligent applications that make
+          organisational data more useful.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
@@ -418,9 +433,16 @@ export default function Hero() {
             href="https://github.com/HarunMuriuki"
             target="_blank"
             rel="noreferrer"
+             
             className="text-paper/75 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper"
           >
+                        <div className=" flex gap-4">
+
             GitHub
+               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.7 2.32 3.27 1.64.1-.72.4-1.21.72-1.49-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.71.78 1.15 1.78 1.15 3 0 4.29-2.6 5.23-5.09 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+                </svg>
+                </div>
           </a>
           <a
             href="https://linkedin.com/in/harun-njihia"
@@ -428,12 +450,20 @@ export default function Hero() {
             rel="noreferrer"
             className="text-paper/75 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper"
           >
+            <div className=" flex gap-4">
             LinkedIn
+             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+                  <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.7H4.98V9.2h2.95v9.5ZM6.46 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42ZM19.02 18.7h-2.94v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7H9.82V9.2h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.56 1.96 3.56 4.5v5.22Z" />
+                </svg>
+                </div>
           </a>
         </div>
       </div>
 
-      <div ref={fieldRef} className="relative mx-auto h-[390px] w-full max-w-[560px] sm:h-[440px] lg:h-[500px]">
+      <div
+        ref={fieldRef}
+        className="relative mx-auto h-[390px] w-full max-w-[560px] sm:h-[440px] lg:h-[500px]"
+      >
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
           <IdCard constraints={fieldRef} />
         </div>
@@ -445,7 +475,12 @@ export default function Hero() {
             cls={s.cls}
             r={s.r}
             slotIndex={slotOf[i]}
-            slot={orbitSlots[slotOf[i]] ?? { x: fieldSize.w / 2, y: fieldSize.h / 2 }}
+            slot={
+              orbitSlots[slotOf[i]] ?? {
+                x: fieldSize.w / 2,
+                y: fieldSize.h / 2,
+              }
+            }
             slots={orbitSlots}
             fieldSize={fieldSize}
             fieldRef={fieldRef}
