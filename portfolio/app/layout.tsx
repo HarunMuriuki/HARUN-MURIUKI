@@ -1,25 +1,44 @@
 import type { Metadata } from "next";
-import { Cinzel, Cormorant_Garamond, Public_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+const cormorantGaramond = localFont({
+  src: [
+    {
+      path: "./fonts/CormorantGaramond.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/CormorantGaramond-Italic.woff2",
+      weight: "400 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-cormorant-garamond",
   display: "swap",
 });
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const cinzel = localFont({
+  src: [
+    {
+      path: "./fonts/Cinzel.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+  ],
   variable: "--font-cinzel",
   display: "swap",
 });
 
-const publicSans = Public_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const publicSans = localFont({
+  src: [
+    {
+      path: "./fonts/PublicSans.woff2",
+      weight: "400 600",
+      style: "normal",
+    },
+  ],
   variable: "--font-public-sans",
   display: "swap",
 });
