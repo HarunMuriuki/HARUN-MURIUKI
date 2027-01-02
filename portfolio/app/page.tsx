@@ -501,8 +501,26 @@ export default function Home() {
               <h2 className="border-b border-paper/15 pb-0 font-cinzel text-2xl font-medium leading-none text-paper">
                 About Harun
               </h2>
-              <div className="mt-8 grid gap-6 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
-                <div aria-hidden="true" className="hidden lg:block" />
+              <div className="mt-8 grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
+                <figure className="w-full max-w-[260px] lg:self-start">
+                  <div className="border border-paper/20 bg-panel p-2 shadow-[6px_6px_0_rgba(237,234,228,0.14)]">
+                    <div className="relative aspect-[4/5] overflow-hidden border border-paper/10 bg-night">
+                      <img
+                        src="/images/harun-graduation.jpg"
+                        alt="Harun Njihia Muriuki at his graduation"
+                        width={960}
+                        height={747}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </div>
+                  </div>
+                  <figcaption className="mt-3 flex items-baseline justify-between gap-3 border-t border-paper/10 pt-2 text-[10px] uppercase tracking-[0.12em] text-paper/40">
+                    <span>JKUAT · 2024</span>
+                    <span>Nairobi, Kenya</span>
+                  </figcaption>
+                </figure>
                 <div className="max-w-[68ch] space-y-4 text-[16px] leading-[1.7] text-paper/70">
                   <p>
                     My work is rooted in enterprise software engineering,

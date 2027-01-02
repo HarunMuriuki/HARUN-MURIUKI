@@ -240,53 +240,165 @@ function Sticker({
   );
 }
 
-function IdCard({
-  constraints,
-}: {
-  constraints: RefObject<HTMLDivElement | null>;
-}) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+function IdCard({ fieldSize }: { fieldSize: { w: number; h: number } }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{
+    id: number;
+    startX: number;
+    startY: number;
+    baseX: number;
+    baseY: number;
+  } | null>(null);
+  const posX = useMotionValue(0);
+  const posY = useMotionValue(0);
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const [dragging, setDragging] = useState(false);
+  const [cardSize, setCardSize] = useState({ w: 0, h: 0 });
   const reduce = useReducedMotion();
-  const rX = useSpring(useTransform(y, [-70, 70], [10, -10]), {
+  const rX = useSpring(useTransform(tiltY, [-70, 70], [10, -10]), {
     stiffness: 200,
     damping: 18,
   });
-  const rY = useSpring(useTransform(x, [-70, 70], [-10, 10]), {
+  const rY = useSpring(useTransform(tiltX, [-70, 70], [-10, 10]), {
     stiffness: 200,
     damping: 18,
   });
+
+  // Keep the card's edges clear of the sticker ring at its tightest slots.
+  const orbitRadius =
+    Math.min(fieldSize.w, fieldSize.h) * ORBIT_RADIUS_RATIO;
+  const dragRadius = useMemo(() => {
+    if (!cardSize.w || !cardSize.h || !orbitRadius) return 0;
+    const ringAxis = Math.cos(Math.PI / 8) * orbitRadius;
+    const stickerHalfW = 52;
+    const stickerHalfH = 14;
+    const gap = 8;
+    const innerX = Math.min(
+      ringAxis - stickerHalfW,
+      fieldSize.w / 2 - stickerHalfW * 2,
+    );
+    const innerY = Math.min(
+      ringAxis - stickerHalfH,
+      fieldSize.h / 2 - stickerHalfH * 2,
+    );
+    const maxX = innerX - cardSize.w / 2 - gap;
+    const maxY = innerY - cardSize.h / 2 - gap;
+    return Math.max(0, Math.min(maxX, maxY));
+  }, [cardSize, fieldSize, orbitRadius]);
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+    const measure = () => setCardSize({ w: el.offsetWidth, h: el.offsetHeight });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const cx = posX.get();
+    const cy = posY.get();
+    const dist = Math.hypot(cx, cy);
+    if (dist <= dragRadius) return;
+    if (dragRadius <= 0 || dist === 0) {
+      posX.set(0);
+      posY.set(0);
+      return;
+    }
+    posX.set((cx / dist) * dragRadius);
+    posY.set((cy / dist) * dragRadius);
+  }, [dragRadius, posX, posY]);
 
   function move(e: React.MouseEvent<HTMLDivElement>) {
     if (reduce) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    x.set(e.clientX - rect.left - rect.width / 2);
-    y.set(e.clientY - rect.top - rect.height / 2);
+    tiltX.set(e.clientX - rect.left - rect.width / 2);
+    tiltY.set(e.clientY - rect.top - rect.height / 2);
   }
   function leave() {
-    x.set(0);
-    y.set(0);
+    tiltX.set(0);
+    tiltY.set(0);
+  }
+
+  function onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    if (dragRadius <= 0) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    posX.stop();
+    posY.stop();
+    dragRef.current = {
+      id: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      baseX: posX.get(),
+      baseY: posY.get(),
+    };
+    setDragging(true);
+  }
+
+  function onPointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    const d = dragRef.current;
+    if (!d || d.id !== e.pointerId) return;
+    let nx = d.baseX + (e.clientX - d.startX);
+    let ny = d.baseY + (e.clientY - d.startY);
+    const dist = Math.hypot(nx, ny);
+    if (dist > dragRadius && dist > 0) {
+      // Rubber-band past the inner circle, then spring back on release.
+      const elasticDist = dragRadius + (dist - dragRadius) * 0.4;
+      nx = (nx / dist) * elasticDist;
+      ny = (ny / dist) * elasticDist;
+    }
+    posX.set(nx);
+    posY.set(ny);
+  }
+
+  function endDrag(e: React.PointerEvent<HTMLDivElement>) {
+    const d = dragRef.current;
+    if (!d || d.id !== e.pointerId) return;
+    dragRef.current = null;
+    setDragging(false);
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    const spring = reduce
+      ? { duration: 0 }
+      : { type: "spring" as const, stiffness: 260, damping: 20 };
+    animate(posX, 0, spring);
+    animate(posY, 0, spring);
   }
 
   return (
     <motion.div
-      drag
-      dragConstraints={constraints}
+
       dragElastic={0.4}
-      dragMomentum={false}
-      whileDrag={{ scale: 1.05, zIndex: 50 }}
-      whileHover={{ scale: 1.02 }}
+      ref={cardRef}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
       onMouseMove={move}
       onMouseLeave={leave}
-      initial={{ opacity: 0, y: 36, rotate: -3 }}
-      animate={{ opacity: 1, y: 0, rotate: -3 }}
+      whileHover={{ scale: 1.02 }}
+      whileTap={
+        dragRadius > 0.5 ? { scale: 1.05, zIndex: 50 } : undefined
+      }
+      initial={{ opacity: 0, rotate: -8 }}
+      animate={{ opacity: 1, rotate: -3 }}
       transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       style={{
+        x: posX,
+        y: posY,
         rotateX: rX,
         rotateY: rY,
         transformPerspective: 900,
+        zIndex: dragging ? 50 : undefined,
       }}
-      className="card-drag relative z-10 w-[178px] rounded-md border border-paper/25 bg-panel p-3 shadow-[6px_6px_0_rgba(237,234,228,0.16)] sm:w-[230px] sm:p-4"
+      className={`relative w-[178px] rounded-md border border-paper/25 bg-panel p-3 shadow-[6px_6px_0_rgba(237,234,228,0.16)] sm:w-[230px] sm:p-4 ${
+        dragRadius > 0.5 ? "card-drag" : "select-none"
+      }`}
     >
       <div className="flex items-center justify-between text-[11px] text-paper/45">
         <span>Profile</span>
@@ -296,31 +408,59 @@ function IdCard({
         </span>
       </div>
 
-      <div className="mt-3 grid h-20 place-items-center border border-paper/15 bg-night sm:h-28">
-        {/* <span className="font-cinzel text-5xl leading-none text-paper sm:text-6xl">HM</span> */}
-        <img
-          src="/images/hnImage_Upld2.jpg"
-          alt="Harun Muriuki logo"
-          className="h-full w-full object-contain"
+      <div className="relative mt-3 grid h-20 place-items-center overflow-hidden border border-paper/15 bg-night sm:h-28">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-2 top-2 h-2 w-2 border-l border-t border-coral/80"
         />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute right-2 top-2 h-2 w-2 border-r border-t border-coral/80"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-2 left-2 h-2 w-2 border-b border-l border-coral/80"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-2 right-2 h-2 w-2 border-b border-r border-coral/80"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-3 top-3 h-px bg-paper/10"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-3 bottom-3 h-px bg-paper/10"
+        />
+        <span
+          aria-hidden
+          className="relative font-cinzel text-5xl font-medium leading-none tracking-[-0.04em] text-paper sm:text-6xl"
+        >
+          HM
+        </span>
+        <span className="pointer-events-none absolute bottom-1.5 right-3 hidden font-sans text-[8px] tracking-[0.14em] text-paper/30 sm:block">
+          {/* 1.29°S 36.82°E */}
+        </span>
       </div>
 
       <div className="mt-3">
-        <div className="font-cinzel text-small leading-none text-black sm:text-xl">
-          HM
+        <div className="font-cinzel text-base leading-none text-paper sm:text-lg">
+          Harun Muriuki
         </div>
-        <div className="mt-1.5 text-[11px] leading-relaxed text-paper/55 sm:text-[12px]">
+        <div className="mt-2 text-[11px] leading-relaxed text-paper/55 sm:text-[12px]">
           Finacle Engineer &amp; Software Developer
           <br />
           E&amp;M Technology House
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between border-t border-paper/10 pt-3 text-[11px]">
+      <div className="mt-3 flex items-center justify-between gap-2 border-t border-paper/10 pt-3 text-[11px]">
         <span className="text-paper/45">
-          Core banking, applied AI, graph systems
+          Core banking · Applied AI · Graphs       
+             {/* <span className="shrink-0 text-coral">.</span> */}
+
         </span>
-        <span className="text-coral">Drag</span>
       </div>
     </motion.div>
   );
@@ -383,14 +523,14 @@ export default function Hero() {
           transition={{ duration: 0.5 }}
           className="text-[14px] text-paper/55"
         >
-          Software engineer in Nairobi, Kenya. Open to All tech fintech roles.
+          Software engineer in Nairobi, Kenya. Open to All Tech  roles.
         </motion.p>
 
         <motion.h1
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: started ? 1 : 0, y: started ? 0 : 18 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-4 font-cinzel text-[clamp(3.5rem,9vw,5rem)] font-medium leading-[0.88] tracking-[-0.035em] text-paper"
+          className="mt-4 font-cinzel text-[clamp(3.5rem,9vw,5rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-paper"
         >
           Harun
           <br />
@@ -465,7 +605,7 @@ export default function Hero() {
         className="relative mx-auto h-[390px] w-full max-w-[560px] sm:h-[440px] lg:h-[500px]"
       >
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <IdCard constraints={fieldRef} />
+          <IdCard fieldSize={fieldSize} />
         </div>
         {stickers.map((s, i) => (
           <Sticker
