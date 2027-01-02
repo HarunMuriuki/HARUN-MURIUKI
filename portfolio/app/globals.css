@@ -2,17 +2,147 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Fluid type scale: scales smoothly between small phones and wide desktops */
+  --text-2xs: clamp(0.68rem, 0.65rem + 0.12vw, 0.75rem);
+  --text-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.8rem);
+  --text-sm: clamp(0.8rem, 0.76rem + 0.18vw, 0.9rem);
+  --text-base: clamp(0.875rem, 0.82rem + 0.25vw, 0.98rem);
+  --text-lg: clamp(1.06rem, 0.99rem + 0.45vw, 1.25rem);
+  --text-xl: clamp(1.22rem, 1.09rem + 0.75vw, 1.55rem);
+  --text-2xl: clamp(1.5rem, 1.26rem + 1.25vw, 2.1rem);
+  --text-3xl: clamp(1.9rem, 1.45rem + 2.2vw, 3rem);
+  --text-4xl: clamp(2.2rem, 1.6rem + 3vw, 3.6rem);
+  --text-hero: clamp(2.75rem, 13vw, 5rem);
+
+  /* Fluid layout spacing */
+  --section-pad-x: clamp(1rem, 4vw, 2.5rem);
+  --section-pad-y: clamp(3rem, 7vw, 5rem);
+  --section-gap: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+@layer base {
+  p {
+    font-size: var(--text-base);
+    line-height: 1.65;
+  }
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: 104px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 76px;
+  }
 }
 
 body {
   background-color: #060608;
   color: #edeae4;
   overflow-x: hidden;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+@layer components {
+  .section-shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: var(--section-pad-x);
+    padding-block: var(--section-pad-y);
+  }
+
+  .section-heading {
+    border-bottom: 1px solid rgba(237, 234, 228, 0.15);
+    padding-bottom: 0.75rem;
+    font-family: var(--font-cinzel), Georgia, serif;
+    font-size: var(--text-2xl);
+    font-weight: 500;
+    line-height: 1.15;
+    color: #edeae4;
+  }
+
+  .section-heading-lg {
+    font-size: var(--text-4xl);
+  }
+
+  .copy-2xs {
+    font-size: var(--text-2xs);
+    line-height: 1.5;
+  }
+
+  .copy-xs {
+    font-size: var(--text-xs);
+    line-height: 1.6;
+  }
+
+  .copy-sm {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .copy-base {
+    font-size: var(--text-base);
+    line-height: 1.65;
+  }
+
+  .copy-lg {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+  }
+
+  .copy-xl {
+    font-size: var(--text-xl);
+    line-height: 1.35;
+  }
+
+  .copy-2xl {
+    font-size: var(--text-2xl);
+    line-height: 1.25;
+  }
+
+  .copy-3xl {
+    font-size: var(--text-3xl);
+    line-height: 1.15;
+  }
+
+  .hero-title {
+    font-size: var(--text-hero);
+  }
+
+  /* Keep form fields at 16px minimum on phones to avoid iOS focus zoom */
+  .form-field {
+    font-size: max(16px, var(--text-base));
+    line-height: 1.5;
+  }
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+li {
+  overflow-wrap: break-word;
 }
 
 ::selection {

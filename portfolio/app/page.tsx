@@ -6,6 +6,8 @@ import Projects from "@/components/Projects";
 import CopyEmail from "@/components/CopyEmail";
 import ContactForm from "@/components/ContactForm";
 import SectionDrop from "@/components/SectionDrop";
+import Expertise from "@/components/Expertise";
+import MobileCollapse from "@/components/MobileCollapse";
 
 const expertise = [
   {
@@ -366,29 +368,29 @@ export default function Home() {
           {/* Experience */}
           <SectionDrop>
           <section id="experience" className="border-t border-paper/10">
-            <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-              <h2 className="border-b border-paper/15 pb-0 font-cinzel text-2xl font-medium leading-none text-paper">
+            <div className="section-shell">
+              <h2 className="section-heading">
                 Professional experience
               </h2>
               <div>
                 {experience.map((job) => (
                   <article
                     key={job.role + job.org}
-                    className="grid gap-4 border-b border-paper/10 py-10 md:grid-cols-[210px_minmax(0,1fr)]  md:gap-10"
+                    className="grid gap-[clamp(1rem,2.5vw,1.5rem)] border-b border-paper/10 py-[clamp(1.75rem,4vw,2.5rem)] lg:grid-cols-[minmax(190px,220px)_minmax(0,1fr)] lg:gap-[clamp(1.5rem,4vw,2.5rem)]"
                   >
-                    <div>
-                      <h3 className="font-cinzel text-xl font-bold leading-snug text-paper">
+                    <div className="min-w-0">
+                      <h3 className="copy-xl font-cinzel font-bold leading-snug text-paper">
                         {job.org}
                       </h3>
-                      <p className="mt-1 text-[13px] text-paper/45">
+                      <p className="copy-xs mt-1 text-paper/45">
                         {job.when}
                       </p>
                       {job.place && (
-                        <p className="text-[13px] text-paper/45">{job.place}</p>
+                        <p className="copy-xs text-paper/45">{job.place}</p>
                       )}
                     </div>
-                    <div>
-                      <h3 className="font-calibri text-[20px] font-semibold text-coral">
+                    <div className="min-w-0">
+                      <h3 className="copy-lg font-calibri font-semibold text-coral">
                         {job.role}
                       </h3>
                       {"engagements" in job && job.engagements ? (
@@ -396,13 +398,13 @@ export default function Home() {
                           {job.engagements.map((engagement) => (
                             <section
                               key={engagement.client}
-                              className="border-l border-paper/15 pl-4 sm:pl-5 "
+                              className="border-l border-paper/15 pl-3 sm:pl-5"
                             >
                               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                                <h4 className="font-calibri text-small font-black tracking-wide text-paper">
+                                <h4 className="copy-lg font-calibri font-black tracking-wide text-paper">
                                   {engagement.client}
                                 </h4>
-                                <p className="text-[12px] text-paper/45">
+                                <p className="copy-xs text-paper/45">
                                   {engagement.when}
                                 </p>
                               </div>
@@ -410,11 +412,11 @@ export default function Home() {
                                 {engagement.points.map((point) => (
                                   <li
                                     key={point}
-                                    className="flex max-w-[68ch] gap-3 text-[15px] leading-relaxed text-paper/65"
+                                    className="copy-base flex min-w-0 max-w-[68ch] gap-2.5 text-paper/65 sm:gap-3"
                                   >
                                     <span
                                       aria-hidden
-                                      className="mt-[11px] h-px w-3 shrink-0 bg-paper/35"
+                                      className="mt-[0.72em] h-px w-3 shrink-0 bg-paper/35"
                                     />
                                     {point}
                                   </li>
@@ -428,13 +430,13 @@ export default function Home() {
                           {job.projects.map((project) => (
                             <section
                               key={project.client}
-                              className="border-l border-paper/15 pl-4 sm:pl-5"
+                              className="border-l border-paper/15 pl-3 sm:pl-5"
                             >
                               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                                <h4 className="font-calibri text-xl font-black text-paper">
+                                <h4 className="copy-lg font-calibri font-black text-paper">
                                   {project.client}
                                 </h4>
-                                <p className="text-[12px] text-paper/45">
+                                <p className="copy-xs text-paper/45">
                                   {project.area}
                                 </p>
                               </div>
@@ -442,11 +444,11 @@ export default function Home() {
                                 {project.points.map((point) => (
                                   <li
                                     key={point}
-                                    className="flex max-w-[68ch] gap-3 text-[15px] leading-relaxed text-paper/65"
+                                    className="copy-base flex min-w-0 max-w-[68ch] gap-2.5 text-paper/65 sm:gap-3"
                                   >
                                     <span
                                       aria-hidden
-                                      className="mt-[11px] h-px w-3 shrink-0 bg-paper/35"
+                                      className="mt-[0.72em] h-px w-3 shrink-0 bg-paper/35"
                                     />
                                     {point}
                                   </li>
@@ -460,11 +462,11 @@ export default function Home() {
                           {job.points.map((point) => (
                             <li
                               key={point}
-                              className="flex max-w-[68ch] gap-3 text-[15px] leading-relaxed text-paper/65"
+                              className="copy-base flex min-w-0 max-w-[68ch] gap-2.5 text-paper/65 sm:gap-3"
                             >
                               <span
                                 aria-hidden
-                                className="mt-[11px] h-px w-3 shrink-0 bg-paper/35"
+                                className="mt-[0.72em] h-px w-3 shrink-0 bg-paper/35"
                               />
                               {point}
                             </li>
@@ -473,17 +475,19 @@ export default function Home() {
                       )}
                       {"skills" in job && (
                         <div className="mt-5 border-t border-paper/10 pt-3">
-                          <span className="mr-3 text-[11px] font-medium uppercase tracking-[0.12em] text-coral/80">
-                            Skills
-                          </span>
-                          <ul className="inline-flex flex-wrap gap-x-2 text-[12px] leading-relaxed text-paper/50">
-                            {job.skills.map((skill, index) => (
-                              <li key={skill}>
-                                {skill}
-                                {index < job.skills.length - 1 ? " ·" : ""}
-                              </li>
-                            ))}
-                          </ul>
+                          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                            <span className="copy-2xs shrink-0 font-medium uppercase tracking-[0.12em] text-coral/80">
+                              Skills
+                            </span>
+                            <ul className="copy-xs flex flex-wrap gap-x-2 text-paper/50">
+                              {job.skills.map((skill, index) => (
+                                <li key={skill}>
+                                  {skill}
+                                  {index < job.skills.length - 1 ? " ·" : ""}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
                         </div>
                       )}
                     </div>
@@ -497,17 +501,17 @@ export default function Home() {
           {/* About */}
           <SectionDrop>
           <section id="about" className="border-t border-paper/10">
-            <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-              <h2 className="border-b border-paper/15 pb-0 font-cinzel text-2xl font-medium leading-none text-paper">
+            <div className="section-shell">
+              <h2 className="section-heading">
                 About Harun
               </h2>
-              <div className="mt-8 grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
-                <figure className="w-full max-w-[260px] lg:self-start">
+              <div className="mt-[clamp(2rem,4vw,2.5rem)] grid gap-[clamp(2rem,4vw,3rem)] lg:grid-cols-[minmax(0,260px)_minmax(0,1fr)] lg:gap-[clamp(2rem,4vw,3rem)]">
+                <figure className="mx-auto w-full max-w-[260px] lg:mx-0 lg:self-start">
                   <div className="border border-paper/20 bg-panel p-2 shadow-[6px_6px_0_rgba(237,234,228,0.14)]">
                     <div className="relative aspect-[4/5] overflow-hidden border border-paper/10 bg-night">
                       <img
-                        src="/images/harun-graduation.jpg"
-                        alt="Harun Njihia Muriuki at his graduation"
+                        src="/images/hnImage_Upld2.jpg"
+                        alt="Harun Njihia Muriuki"
                         width={960}
                         height={747}
                         loading="lazy"
@@ -516,12 +520,12 @@ export default function Home() {
                       />
                     </div>
                   </div>
-                  <figcaption className="mt-3 flex items-baseline justify-between gap-3 border-t border-paper/10 pt-2 text-[10px] uppercase tracking-[0.12em] text-paper/40">
+                  <figcaption className="copy-2xs mt-3 flex items-baseline justify-between gap-3 border-t border-paper/10 pt-2 uppercase tracking-[0.12em] text-paper/40">
                     <span>JKUAT · 2024</span>
                     <span>Nairobi, Kenya</span>
                   </figcaption>
                 </figure>
-                <div className="max-w-[68ch] space-y-4 text-[16px] leading-[1.7] text-paper/70">
+                <div className="copy-base max-w-[68ch] space-y-4 text-paper/70">
                   <p>
                     My work is rooted in enterprise software engineering,
                     particularly the systems that underpin financial
@@ -556,15 +560,15 @@ export default function Home() {
                     applications — and understanding how the pieces come
                     together to form reliable, useful software.
                   </p>
-                  <div className="grid gap-x-8 gap-y-3 border-t border-paper/10 pt-5 text-[14px] sm:grid-cols-2">
-                    <div>
-                      <span className="text-paper/45">Education</span>
+                  <div className="copy-sm grid gap-x-8 gap-y-3 border-t border-paper/10 pt-5 sm:grid-cols-2">
+                    <div className="min-w-0">
+                      <span className="copy-xs text-paper/45">Education</span>
                       <p className="mt-0.5 text-paper/80">
                         BSc Mathematics and Computer Science, JKUAT, 2024
                       </p>
                     </div>
-                    <div>
-                      <span className="text-paper/45">Since</span>
+                    <div className="min-w-0">
+                      <span className="copy-xs text-paper/45">Since</span>
                       <p className="mt-0.5 text-paper/80">
                         February 2025 at E&amp;M Technology House
                       </p>
@@ -579,60 +583,12 @@ export default function Home() {
           {/* Expertise */}
           <SectionDrop>
           <section id="expertise" className="border-t border-paper/10">
-            <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-              <h2 className="border-b border-paper/15 pb-0 font-cinzel text-2xl font-medium leading-none text-paper">
+            <div className="section-shell">
+              <h2 className="section-heading">
                 Engineering expertise
               </h2>
-              <div className="mt-8 grid gap-6 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
-                <div aria-hidden="true" className="hidden lg:block" />
-                <div>
-                  {expertise.map((group) => (
-                    <div
-                      key={group.title}
-                      className="border-t border-paper/10 py-7 first:border-t-0 first:pt-0 last:pb-0"
-                    >
-                      <div className="grid gap-4 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10">
-                        <div>
-                          <h3 className="font-cinzel text-xl font-medium text-paper">
-                            {group.title}
-                          </h3>
-                          <p className="mt-2 text-[14px] leading-relaxed text-paper/55">
-                            {group.intro}
-                          </p>
-                        </div>
-                        <div>
-                          <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-                            {group.capabilities.map((capability) => (
-                              <article key={capability.title}>
-                                <h4 className="font-calibri underline text-[14px] font-bold text-paper/90">
-                                  {capability.title}
-                                </h4>
-                                <p className="mt-1.5 text-[13px] leading-relaxed text-paper/55">
-                                  {capability.description}
-                                </p>
-                              </article>
-                            ))}
-                          </div>
-                          <div className="mt-6 border-t border-paper/10 pt-3">
-                            <span className="mr-3 text-[11px] font-medium uppercase tracking-[0.12em] text-coral/80">
-                              Technologies
-                            </span>
-                            <ul className="inline-flex flex-wrap gap-x-2 text-[12px] leading-relaxed text-paper/50">
-                              {group.technologies.map((technology, index) => (
-                                <li key={technology}>
-                                  {technology}
-                                  {index < group.technologies.length - 1
-                                    ? " ·"
-                                    : ""}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <div className="mt-[clamp(1.75rem,3.5vw,2rem)]">
+                <Expertise groups={expertise} />
               </div>
             </div>
           </section>
@@ -641,136 +597,131 @@ export default function Home() {
           {/* Projects */}
           <SectionDrop>
           <section id="projects" className="border-t border-paper/10">
-            <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-              <div className="grid gap-6 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
-                <h2 className="col-span-full border-b border-paper/15 pb-0 font-cinzel text-2xl font-medium leading-none text-paper">
-                  Selected projects
-                </h2>
-                <div>
-                  <p className="mt-3 text-[14px] leading-relaxed text-paper/55">
-                    Case notes on systems I have designed or built, including
-                    the problem, architecture and current status.
-                  </p>
-                </div>
-                <div>
-                  {/* Featured case study */}
-                  <article className="border border-paper/15 bg-night/70 p-5 sm:p-8">
-                    <p className="text-[12px] text-coral/90">
-                      Featured case study: graph intelligence for
-                      anti-money-laundering
-                    </p>
-                    <h3 className="mt-2 max-w-[22ch] font-serif text-[clamp(1.9rem,4vw,2.7rem)] font-medium leading-[1.1] text-paper">
-                      Graph-based AML monitoring on Finacle and Oracle
-                    </h3>
+            <div className="section-shell">
+              <h2 className="section-heading">
+                Selected projects
+              </h2>
+              <p className="copy-sm mt-3 max-w-[62ch] text-paper/55">
+                Case notes on systems I have designed or built, including
+                the problem, architecture and current status.
+              </p>
 
-                    <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-                      <div className="space-y-7">
-                        <div>
-                          <h4 className="font-serif text-2xl font-bold text-paper">
-                            The problem
-                          </h4>
-                          <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-paper/65">
-                            In Finacle, a single posting fans out across many
-                            tables. Investigators looking for suspicious account
-                            relationships have to reconstruct those links from
-                            ledger rows, so layering and fan-in patterns are
-                            slow to see and easy to miss.
-                          </p>
-                          <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-paper/65">
-                            Also running large joins in large tables becomes a
-                            highly resource-intensive operation, so in most
-                            times hinders real-time analysis and detection
-                          </p>
-                        </div>
-                        <div>
-                          <h4 className="font-serif text-2xl font-bold text-paper">
-                            Architecture
-                          </h4>
-                          <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-paper/65">
-                            Debezium captures committed changes from any
-                            database logs. The changes move through Kafka as
-                            ordered events into Neo4j, where accounts,
-                            transactions and counterparties are modelled as
-                            nodes and relationships. Graph analytics identify
-                            suspicious structures, and graph plus vector
-                            retrieval lets an LLM explain them in plain
-                            language.
-                          </p>
-                        </div>
-                        <div>
-                          <h4 className="font-serif text-2xl font-bold text-paper">
-                            Engineering decisions
-                          </h4>
-                          <ul className="mt-2 space-y-2.5">
-                            {[
-                              "Used log-based change data capture rather than polling windows or end-of-day extracts, allowing the downstream graph to follow committed core banking activity.",
-                              "Placed Kafka between Oracle and downstream processing to decouple database change extraction from graph construction and analytical workloads.",
-                              "Modelled the graph around Finacle's underlying data structures and posting behaviour, preserving the relationships between accounts, transactions, customers and counterparties.",
-                              "Used graph traversal to investigate connected accounts and multi-hop transaction paths, exposing relationships that are difficult to understand from isolated ledger records.",
-                              "Analysed AML/CFT typologies including fan-in and fan-out, structuring (smurfing), layering, funnel accounts, rapid movement of funds, circular transactions, transaction velocity and unusual third-party or cross-border flows.",
-                              "Designed analysis around transaction direction, value, frequency, velocity, counterparties and temporal relationships to identify potentially suspicious money movement patterns.",
-                              "Combined graph traversal with vector retrieval so investigative explanations can draw on both connected transaction evidence and relevant document context.",
-                              "Designed the processing flow to reduce dependence on repeated, resource-intensive joins against large core banking transaction tables.",
-                            ].map((d) => (
-                              <li
-                                key={d}
-                                className="flex max-w-[64ch] gap-3 text-[15px] leading-relaxed text-paper/65"
-                              >
-                                <span
-                                  aria-hidden
-                                  className="mt-[11px] h-px w-3 shrink-0 bg-sun"
-                                />
-                                {d}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div>
-                          <h4 className="font-serif text-2xl font-bold text-paper">
-                            Implementation and status
-                          </h4>
-                          <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-paper/65">
-                            The work includes the Oracle change-capture design,
-                            Kafka event-processing architecture, Finacle-aware
-                            Neo4j graph model and graph-based investigation
-                            capabilities. The transaction streaming and Neo4j
-                            investigation components have been developed
-                            separately. Integration of the streaming pipeline
-                            with the investigation service, together with the
-                            remaining real-time processing work, is ongoing. The
-                            overall solution is not yet deployed in a production
-                            banking environment.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="space-y-6">
-                        <SystemDiagram />
-                        <div className="border border-paper/15 bg-night/70 px-5 py-5">
-                          <h4 className="font-cinzel text-lg font-medium text-paper">
-                            Technology
-                          </h4>
-                          <p className="mt-2 text-[14px] leading-relaxed text-paper/60">
-                            Infosys Finacle, Oracle 19c, Debezium, Kafka, Neo4j,
-                            graph and vector retrieval, LLM explanation layer.
-                          </p>
-                        </div>
-                      </div>
+              {/* Featured case study */}
+              <article className="mt-[clamp(2rem,4vw,2.5rem)] border border-paper/15 bg-night/70 p-[clamp(1rem,3vw,2rem)]">
+                <MobileCollapse
+                  eyebrow="Featured case study: graph intelligence for anti-money-laundering"
+                  title="Graph-based AML monitoring architecture"
+                  description="Case notes on a graph-based AML monitoring architecture built over relational database and Neo4j, from change capture to investigation."
+                  titleClassName="max-w-[22ch] font-serif text-[clamp(1.65rem,5vw,2.7rem)] font-medium leading-[1.1] text-paper"
+                  defaultOpen
+                >
+                  <div className="mt-[clamp(1.5rem,3vw,2rem)] grid gap-[clamp(2rem,4vw,2.75rem)] xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+                  <div className="min-w-0 space-y-[clamp(1.5rem,3vw,1.75rem)]">
+                    <div>
+                      <h4 className="copy-xl font-serif font-bold text-paper">
+                        The problem
+                      </h4>
+                      <p className="copy-base mt-2 max-w-[62ch] text-paper/65">
+                        In a core banking system, a single posting fans out across many
+                        tables. Investigators looking for suspicious account
+                        relationships have to reconstruct those links from
+                        ledger rows, so layering and fan-in patterns are
+                        slow to see and easy to miss.
+                      </p>
+                      <p className="copy-base mt-2 max-w-[62ch] text-paper/65">
+                        Also running large joins in large tables becomes a
+                        highly resource-intensive operation, so in most
+                        times hinders real-time analysis and detection
+                      </p>
                     </div>
-                  </article>
-
-                  <div className="mt-14">
-                    <h3 className="font-cinzel text-2xl font-medium text-paper">
-                      Other Projects
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-relaxed text-paper/55">
-                      Open any project for the problem, approach, engineering
-                      decisions, stack and status.
-                    </p>
-                    <div className="mt-5">
-                      <Projects />
+                    <div>
+                      <h4 className="copy-xl font-serif font-bold text-paper">
+                        Architecture
+                      </h4>
+                      <p className="copy-base mt-2 max-w-[62ch] text-paper/65">
+                        Debezium captures committed changes from any
+                        database logs. The changes move through Kafka as
+                        ordered events into Neo4j, where accounts,
+                        transactions and counterparties are modelled as
+                        nodes and relationships. Graph analytics identify
+                        suspicious structures, and graph plus vector
+                        retrieval lets an LLM explain them in plain
+                        language.
+                      </p>
+                    </div>
+                    <div>
+                      <h4 className="copy-xl font-serif font-bold text-paper">
+                        Engineering decisions
+                      </h4>
+                      <ul className="mt-2 space-y-2.5">
+                        {[
+                          "Used log-based change data capture rather than polling windows or end-of-day extracts, allowing the downstream graph to follow committed core banking activity.",
+                          "Placed Kafka between Oracle and downstream processing to decouple database change extraction from graph construction and analytical workloads.",
+                          "Modelled the graph around Finacle's underlying data structures and posting behaviour, preserving the relationships between accounts, transactions, customers and counterparties.",
+                          "Used graph traversal to investigate connected accounts and multi-hop transaction paths, exposing relationships that are difficult to understand from isolated ledger records.",
+                          "Analysed AML/CFT typologies including fan-in and fan-out, structuring (smurfing), layering, funnel accounts, rapid movement of funds, circular transactions, transaction velocity and unusual third-party or cross-border flows.",
+                          "Designed analysis around transaction direction, value, frequency, velocity, counterparties and temporal relationships to identify potentially suspicious money movement patterns.",
+                          "Combined graph traversal with vector retrieval so investigative explanations can draw on both connected transaction evidence and relevant document context.",
+                          "Designed the processing flow to reduce dependence on repeated, resource-intensive joins against large core banking transaction tables.",
+                        ].map((d) => (
+                          <li
+                            key={d}
+                            className="copy-base flex min-w-0 max-w-[64ch] gap-2.5 text-paper/65 sm:gap-3"
+                          >
+                            <span
+                              aria-hidden
+                              className="mt-[0.72em] h-px w-3 shrink-0 bg-sun"
+                            />
+                            {d}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="copy-xl font-serif font-bold text-paper">
+                        Implementation and status
+                      </h4>
+                      <p className="copy-base mt-2 max-w-[62ch] text-paper/65">
+                        The work includes the Oracle change-capture design,
+                        Kafka event-processing architecture, Finacle-aware
+                        Neo4j graph model and graph-based investigation
+                        capabilities. The transaction streaming and Neo4j
+                        investigation components have been developed
+                        separately. Integration of the streaming pipeline
+                        with the investigation service, together with the
+                        remaining real-time processing work, is ongoing. The
+                        overall solution is not yet deployed in a production
+                        banking environment.
+                      </p>
                     </div>
                   </div>
+
+                  <div className="min-w-0 space-y-6">
+                    <SystemDiagram />
+                    <div className="border border-paper/15 bg-night/70 p-[clamp(1rem,2vw,1.25rem)]">
+                      <h4 className="copy-lg font-cinzel font-medium text-paper">
+                        Technology
+                      </h4>
+                      <p className="copy-sm mt-2 max-w-[60ch] text-paper/60">
+                        Infosys Finacle, Oracle 19c, Debezium, Kafka, Neo4j,
+                        graph and vector retrieval, LLM explanation layer.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                </MobileCollapse>
+              </article>
+
+              <div className="mt-[clamp(3rem,6vw,3.5rem)]">
+                <h3 className="copy-2xl font-cinzel font-medium text-paper">
+                  Other Projects
+                </h3>
+                <p className="copy-sm mt-2 max-w-[62ch] text-paper/55">
+                  Open any project for the problem, approach, engineering
+                  decisions, stack and status.
+                </p>
+                <div className="mt-5">
+                  <Projects />
                 </div>
               </div>
             </div>
@@ -780,20 +731,20 @@ export default function Home() {
           {/* Contact */}
           <SectionDrop>
           <section id="contact" className="border-t border-paper/10">
-            <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-              <h2 className="border-b border-paper/15 pb-0 font-cinzel text-3xl font-medium leading-none text-paper sm:text-4xl">
+            <div className="section-shell">
+              <h2 className="section-heading section-heading-lg">
                 Let’s talk
               </h2>
-              <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-                <div>
-                  <p className="mt-4 max-w-[40ch] text-[15px] leading-relaxed text-paper/65">
+              <div className="grid gap-[clamp(2.5rem,5vw,4rem)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+                <div className="min-w-0">
+                  <p className="copy-base mt-4 max-w-[46ch] text-paper/65">
                     Have a project or opportunity in core banking, fintech,
                     applied AI or software engineering? Send me a note.
                   </p>
                   <div className="mt-6">
                     <CopyEmail />
                   </div>
-                  <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
+                  <div className="copy-sm mt-6 flex flex-wrap gap-x-6 gap-y-2">
                     <a
                       href="https://github.com/HarunMuriuki"
                       target="_blank"
@@ -813,7 +764,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="border-t border-paper/10 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+                <div className="min-w-0 border-t border-paper/10 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
                   <ContactForm />
                 </div>
               </div>
@@ -823,16 +774,16 @@ export default function Home() {
         </main>
 
         <footer className="border-t border-paper/10">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-4 text-[12px] text-paper/40 sm:px-8">
+          <div className="copy-xs mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-[var(--section-pad-x)] py-4 text-paper/40">
             <span>© {new Date().getFullYear()} Harun Njihia Muriuki</span>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span>Made in Nairobi, Kenya.</span>
               <a
                 href="https://github.com/HarunMuriuki"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub profile"
-                className="text-paper/45 transition-colors hover:text-paper"
+                className="inline-flex h-6 w-6 items-center justify-center text-paper/45 transition-colors hover:text-paper"
               >
                 <svg
                   aria-hidden="true"
@@ -847,7 +798,7 @@ export default function Home() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn profile"
-                className="text-paper/45 transition-colors hover:text-paper"
+                className="inline-flex h-6 w-6 items-center justify-center text-paper/45 transition-colors hover:text-paper"
               >
                 <svg
                   aria-hidden="true"

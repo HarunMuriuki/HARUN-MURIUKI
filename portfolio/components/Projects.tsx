@@ -297,6 +297,84 @@ const projects: Project[] = [
   }
 ];
 
+function CaseStudyDetails({ project }: { project: Project }) {
+  return (
+    <div className="space-y-5">
+      <div>
+        <h4 className="copy-lg font-calibri font-medium text-paper">
+          Problem
+        </h4>
+        <p className="copy-base mt-1 max-w-[62ch] text-paper/65">
+          {project.problem}
+        </p>
+      </div>
+      <div>
+        <h4 className="copy-lg font-calibri font-medium text-paper">
+          Approach
+        </h4>
+        <p className="copy-base mt-1 max-w-[62ch] text-paper/65">
+          {project.approach}
+        </p>
+      </div>
+      <div>
+        <h4 className="copy-lg font-calibri font-medium text-paper">
+          Project highlights
+        </h4>
+        <ul className="mt-2 space-y-2">
+          {project.highlights.map((highlight) => (
+            <li
+              key={highlight}
+              className="copy-sm flex min-w-0 gap-3 leading-[1.75] text-paper/65"
+            >
+              <span
+                aria-hidden
+                className="mt-[0.72em] h-px w-3 shrink-0 bg-sun"
+              />
+              {highlight}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="min-w-0">
+          <h4 className="copy-lg font-calibri font-medium text-paper">
+            Stack
+          </h4>
+          <p className="copy-sm mt-1 break-words text-paper/65">
+            {project.stack.join(", ")}
+          </p>
+        </div>
+        <div className="min-w-0">
+          <h4 className="copy-lg font-calibri font-medium text-paper">
+            Status
+          </h4>
+          <p className="copy-sm mt-1 text-paper/65">{project.status}</p>
+        </div>
+      </div>
+      {project.links.length > 0 && (
+        <div className="border-t border-paper/10 pt-4">
+          <h4 className="copy-lg font-calibri font-medium text-paper">
+            Project links
+          </h4>
+          <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+            {project.links.map((link) => (
+              <a
+                key={`${link.label}-${link.url}`}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                className="copy-sm break-words text-coral underline decoration-coral/40 underline-offset-4 hover:decoration-coral"
+              >
+                {link.label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
 
@@ -316,44 +394,51 @@ export default function Projects() {
 
   return (
     <>
-      <div className="grid auto-rows-fr gap-4 sm:grid-cols-2">
+      <div className="grid auto-rows-fr gap-[clamp(1rem,2.5vw,1.25rem)] sm:grid-cols-2">
         {projects.map((p) => (
           <article
             key={p.id}
-            className="flex h-full flex-col border border-paper/15 bg-night/80 p-5"
+            className="flex h-full min-w-0 flex-col border border-paper/15 bg-night/80 p-[clamp(1rem,2.5vw,1.25rem)]"
           >
-            <p className="text-[12px] text-coral/90">{p.context}</p>
-            <h4 className="mt-1.5 min-h-[3.25rem] font-calibri text-[20px] font-bold leading-[1.15] text-paper">
+            <p className="copy-xs break-words text-coral/90">
+              {p.context}
+            </p>
+            <h4 className="copy-lg mt-1.5 font-calibri font-bold leading-[1.25] text-paper">
               {p.title}
             </h4>
-            <p className="mt-2 line-clamp-3 min-h-[4.5rem] text-[14px] leading-relaxed text-paper/60">
+            <p className="copy-sm mt-2 line-clamp-3 break-words text-paper/60">
               {p.summary}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {p.stack.slice(0, 3).map((s) => (
                 <span
                   key={s}
-                  className="border border-paper/15 px-2 py-0.5 text-[11px] text-paper/55"
+                  className="copy-2xs max-w-full break-words border border-paper/15 px-2 py-0.5 text-paper/55"
                 >
                   {s}
                 </span>
               ))}
               {p.stack.length > 3 && (
-                <span className="px-1 py-0.5 text-[11px] text-paper/35">
+                <span className="copy-2xs px-1 py-0.5 text-paper/35">
                   +{p.stack.length - 3}
                 </span>
               )}
             </div>
-            <button
-              type="button"
-              onClick={() => setSelected(p)}
-              className="group mt-5 flex w-fit items-center gap-2 border-b border-paper/25 pb-1 text-[13px] font-medium text-paper/75 transition-colors hover:border-coral hover:text-coral"
-            >
-              Read case study
-              <span aria-hidden className="text-coral transition-transform group-hover:translate-x-0.5">
-                ↗
-              </span>
-            </button>
+            <div className="mt-auto pt-[clamp(1rem,2.5vw,1.25rem)]">
+              <button
+                type="button"
+                onClick={() => setSelected(p)}
+                className="copy-sm group flex w-fit items-center gap-2 border-b border-paper/25 pb-1 text-left font-medium text-paper/75 transition-colors hover:border-coral hover:text-coral"
+              >
+                Read case study
+                <span
+                  aria-hidden
+                  className="text-coral transition-transform group-hover:translate-x-0.5"
+                >
+                  ↗
+                </span>
+              </button>
+            </div>
           </article>
         ))}
       </div>
@@ -366,7 +451,7 @@ export default function Projects() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[90] grid place-items-center overflow-y-auto bg-night/85 p-4 sm:p-6"
+            className="fixed inset-0 z-[90] grid place-items-center overflow-y-auto bg-night/85 p-[clamp(0.75rem,3vw,1.5rem)]"
           >
             <motion.div
               role="dialog"
@@ -377,88 +462,29 @@ export default function Projects() {
               exit={{ opacity: 0, y: 10 }}
               transition={{ duration: 0.18 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative my-auto w-full max-w-2xl border border-paper/20 bg-panel p-6 sm:p-8"
+              className="relative my-auto flex max-h-[calc(100svh-1.5rem)] w-full max-w-2xl flex-col border border-paper/20 bg-panel p-[clamp(1rem,3vw,2rem)]"
             >
               <div className="flex items-start justify-between gap-4">
-                <p className="text-[12px] text-coral/90">{selected.context}</p>
+                <p className="copy-xs min-w-0 break-words text-coral/90">
+                  {selected.context}
+                </p>
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="border border-paper/20 px-2.5 py-1 text-[12px] text-paper/65 transition-colors hover:border-paper/60 hover:text-paper"
+                  className="copy-xs shrink-0 border border-paper/20 px-2.5 py-1 text-paper/65 transition-colors hover:border-paper/60 hover:text-paper"
                 >
                   Close
                 </button>
               </div>
               <h3
                 id="case-title"
-                className="mt-2 font-serif text-2xl font-black leading-tight text-paper sm:text-4xl"
+                className="copy-2xl mt-2 font-serif font-black text-paper"
               >
                 {selected.title}
               </h3>
 
-              <div className="mt-6 max-h-[62svh] space-y-5 overflow-y-auto pr-1">
-                <div>
-                  <h4 className="font-calibri text-lg font-medium text-paper">Problem</h4>
-                  <p className="mt-1 max-w-[62ch] text-[14px] leading-relaxed text-paper/65">
-                    {selected.problem}
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-calibri text-lg font-medium text-paper">Approach</h4>
-                  <p className="mt-1 max-w-[62ch] text-[14px] leading-relaxed text-paper/65">
-                    {selected.approach}
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-calibri text-lg font-medium text-paper">
-                    Project highlights
-                  </h4>
-                  <ul className="mt-2 space-y-2">
-                    {selected.highlights.map((highlight) => (
-                      <li
-                        key={highlight}
-                        className="flex gap-3 text-[14px] leading-relaxed text-paper/65"
-                      >
-                        <span aria-hidden className="mt-[10px] h-px w-3 shrink-0 bg-sun" />
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <h4 className="font-calibri text-lg font-medium text-paper">Stack</h4>
-                    <p className="mt-1 text-[14px] leading-relaxed text-paper/65">
-                      {selected.stack.join(", ")}
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-calibri text-lg font-medium text-paper">Status</h4>
-                    <p className="mt-1 text-[14px] leading-relaxed text-paper/65">
-                      {selected.status}
-                    </p>
-                  </div>
-                </div>
-                {selected.links.length > 0 && (
-                  <div className="border-t border-paper/10 pt-4">
-                    <h4 className="font-calibri text-lg font-medium text-paper">
-                      Project links
-                    </h4>
-                    <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-                      {selected.links.map((link) => (
-                        <a
-                          key={`${link.label}-${link.url}`}
-                          href={link.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-[13px] text-coral underline decoration-coral/40 underline-offset-4 hover:decoration-coral"
-                        >
-                          {link.label} ↗
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
+              <div className="mt-[clamp(1rem,2.5vw,1.5rem)] min-h-0 flex-1 overflow-y-auto pr-1">
+                <CaseStudyDetails project={selected} />
               </div>
             </motion.div>
           </motion.div>

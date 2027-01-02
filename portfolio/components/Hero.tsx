@@ -231,7 +231,7 @@ function Sticker({
         zIndex: dragging ? 45 : 20,
         opacity: ready ? 1 : 0,
       }}
-      className={`card-drag absolute left-0 top-0 rounded-sm border border-night px-3 py-1.5 font-sans text-[11px] font-semibold tracking-wide shadow-[3px_3px_0_rgba(237,234,228,0.22)] sm:text-xs ${
+      className={`card-drag copy-2xs absolute left-0 top-0 rounded-sm border border-night px-3 py-1.5 font-sans font-semibold tracking-wide shadow-[3px_3px_0_rgba(237,234,228,0.22)] ${
         dragging ? "ring-1 ring-paper/50" : "transition-opacity duration-300"
       } ${cls}`}
     >
@@ -240,7 +240,13 @@ function Sticker({
   );
 }
 
-function IdCard({ fieldSize }: { fieldSize: { w: number; h: number } }) {
+function IdCard({
+  fieldSize,
+  allowDrag,
+}: {
+  fieldSize: { w: number; h: number };
+  allowDrag: boolean;
+}) {
   const cardRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{
     id: number;
@@ -269,7 +275,7 @@ function IdCard({ fieldSize }: { fieldSize: { w: number; h: number } }) {
   const orbitRadius =
     Math.min(fieldSize.w, fieldSize.h) * ORBIT_RADIUS_RATIO;
   const dragRadius = useMemo(() => {
-    if (!cardSize.w || !cardSize.h || !orbitRadius) return 0;
+    if (!allowDrag || !cardSize.w || !cardSize.h || !orbitRadius) return 0;
     const ringAxis = Math.cos(Math.PI / 8) * orbitRadius;
     const stickerHalfW = 52;
     const stickerHalfH = 14;
@@ -285,7 +291,7 @@ function IdCard({ fieldSize }: { fieldSize: { w: number; h: number } }) {
     const maxX = innerX - cardSize.w / 2 - gap;
     const maxY = innerY - cardSize.h / 2 - gap;
     return Math.max(0, Math.min(maxX, maxY));
-  }, [cardSize, fieldSize, orbitRadius]);
+  }, [allowDrag, cardSize, fieldSize, orbitRadius]);
 
   useEffect(() => {
     const el = cardRef.current;
@@ -372,8 +378,6 @@ function IdCard({ fieldSize }: { fieldSize: { w: number; h: number } }) {
 
   return (
     <motion.div
-
-      dragElastic={0.4}
       ref={cardRef}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -381,7 +385,7 @@ function IdCard({ fieldSize }: { fieldSize: { w: number; h: number } }) {
       onPointerCancel={endDrag}
       onMouseMove={move}
       onMouseLeave={leave}
-      whileHover={{ scale: 1.02 }}
+      whileHover={dragRadius > 0.5 ? { scale: 1.02 } : undefined}
       whileTap={
         dragRadius > 0.5 ? { scale: 1.05, zIndex: 50 } : undefined
       }
@@ -396,11 +400,11 @@ function IdCard({ fieldSize }: { fieldSize: { w: number; h: number } }) {
         transformPerspective: 900,
         zIndex: dragging ? 50 : undefined,
       }}
-      className={`relative w-[178px] rounded-md border border-paper/25 bg-panel p-3 shadow-[6px_6px_0_rgba(237,234,228,0.16)] sm:w-[230px] sm:p-4 ${
+      className={`relative w-[min(230px,100%)] rounded-md border border-paper/25 bg-panel p-3 shadow-[6px_6px_0_rgba(237,234,228,0.16)] sm:w-[230px] sm:p-4 ${
         dragRadius > 0.5 ? "card-drag" : "select-none"
       }`}
     >
-      <div className="flex items-center justify-between text-[11px] text-paper/45">
+      <div className="copy-2xs flex items-center justify-between gap-2 text-paper/45">
         <span>Profile</span>
         <span className="flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-moss" />
@@ -408,7 +412,7 @@ function IdCard({ fieldSize }: { fieldSize: { w: number; h: number } }) {
         </span>
       </div>
 
-      <div className="relative mt-3 grid h-20 place-items-center overflow-hidden border border-paper/15 bg-night sm:h-28">
+      <div className="relative mt-3 grid h-24 place-items-center overflow-hidden border border-paper/15 bg-night sm:h-28">
         <span
           aria-hidden
           className="pointer-events-none absolute left-2 top-2 h-2 w-2 border-l border-t border-coral/80"
@@ -435,7 +439,7 @@ function IdCard({ fieldSize }: { fieldSize: { w: number; h: number } }) {
         />
         <span
           aria-hidden
-          className="relative font-cinzel text-5xl font-medium leading-none tracking-[-0.04em] text-paper sm:text-6xl"
+          className="relative font-cinzel text-[clamp(2.75rem,10vw,3.75rem)] font-medium leading-none tracking-[-0.04em] text-paper"
         >
           HM
         </span>
@@ -445,21 +449,20 @@ function IdCard({ fieldSize }: { fieldSize: { w: number; h: number } }) {
       </div>
 
       <div className="mt-3">
-        <div className="font-cinzel text-base leading-none text-paper sm:text-lg">
+        <div className="copy-lg font-cinzel leading-none text-paper">
           Harun Muriuki
         </div>
-        <div className="mt-2 text-[11px] leading-relaxed text-paper/55 sm:text-[12px]">
+        <div className="copy-xs mt-2 text-paper/55">
           Finacle Engineer &amp; Software Developer
           <br />
           E&amp;M Technology House
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-2 border-t border-paper/10 pt-3 text-[11px]">
-        <span className="text-paper/45">
-          Core banking · Applied AI · Graphs       
-             {/* <span className="shrink-0 text-coral">.</span> */}
-
+      <div className="copy-2xs mt-3 flex items-center justify-between gap-2 border-t border-paper/10 pt-3">
+        <span className="break-words text-paper/45">
+          Core banking · Applied AI · Graphs
+          {/* <span className="shrink-0 text-coral">.</span> */}
         </span>
       </div>
     </motion.div>
@@ -471,6 +474,7 @@ export default function Hero() {
   const typed = useTypewriter(roles);
   const reduce = useReducedMotion();
   const [started, setStarted] = useState(false);
+  const [orbitLayout, setOrbitLayout] = useState(false);
   const [fieldSize, setFieldSize] = useState({ w: 0, h: 0 });
   // slotOf[stickerIndex] = slot index. Starts in order around the orbit.
   const [slotOf, setSlotOf] = useState<number[]>(() =>
@@ -497,6 +501,14 @@ export default function Hero() {
     return () => ro.disconnect();
   }, []);
 
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 640px)");
+    const update = () => setOrbitLayout(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   function assignSticker(stickerIndex: number, targetSlot: number) {
     setSlotOf((prev) => {
       if (prev[stickerIndex] === targetSlot) return prev;
@@ -514,14 +526,14 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative z-10 mx-auto grid min-h-[calc(100svh-61px)] max-w-7xl items-center gap-8 overflow-hidden px-5 py-10 sm:gap-10 sm:px-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-8 lg:px-10 lg:py-12"
+      className="relative z-10 mx-auto grid max-w-7xl items-center gap-[clamp(2rem,5vw,2.5rem)] overflow-hidden px-[clamp(1rem,4vw,2.5rem)] py-[clamp(2.5rem,6vw,3.5rem)] xl:min-h-[calc(100svh-76px)] xl:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] xl:gap-8"
     >
-      <div className="mx-auto w-full max-w-2xl">
+      <div className="mx-auto w-full min-w-0 max-w-2xl xl:mx-0">
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: started ? 1 : 0 }}
           transition={{ duration: 0.5 }}
-          className="text-[14px] text-paper/55"
+          className="copy-sm text-paper/55"
         >
           Software engineer in Nairobi, Kenya. Open to All Tech  roles.
         </motion.p>
@@ -530,14 +542,14 @@ export default function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: started ? 1 : 0, y: started ? 0 : 18 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-4 font-cinzel text-[clamp(3.5rem,9vw,5rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-paper"
+          className="hero-title mt-4 font-cinzel font-semibold leading-[0.95] tracking-[-0.035em] text-paper"
         >
           Harun
           <br />
           Muriuki
         </motion.h1>
 
-        <p className="mt-6 text-[15px] font-medium text-coral sm:text-lg">
+        <p className="copy-lg mt-6 min-h-[1.6em] break-words font-medium leading-snug text-coral">
           &gt; {typed}
           <motion.span
             aria-hidden
@@ -548,24 +560,24 @@ export default function Hero() {
           </motion.span>
         </p>
 
-        <p className="mt-5 max-w-[54ch] text-[clamp(0.875rem,2.8vw,1rem)] leading-[1.65] text-paper/70">
+        <p className="copy-base mt-5 max-w-[54ch] text-paper/70">
           I engineer enterprise software, financial technology and intelligent
           data systems. My experience spans Infosys Finacle core banking, Oracle
           database engineering, Java-based enterprise applications and digital
           channels, alongside building AI and graph-based solutions using Neo4j,
           Ollama and modern application frameworks.
         </p>
-        <p className="mt-4 max-w-[54ch] text-[clamp(0.875rem,2.8vw,1rem)] leading-[1.65] text-paper/70">
+        <p className="copy-base mt-4 max-w-[54ch] text-paper/70">
           I’m particularly interested in the intersection of established
           enterprise infrastructure and emerging AI architectures — connecting
           reliable transactional systems with intelligent applications that make
           organisational data more useful.
         </p>
 
-        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
+        <div className="copy-sm mt-[clamp(1.5rem,3vw,1.75rem)] flex flex-wrap items-center gap-x-[clamp(1rem,2.5vw,1.5rem)] gap-y-3">
           <a
             href="#projects"
-            className="rounded-sm border border-coral bg-coral px-4 py-2.5 font-medium text-night transition-colors hover:bg-orange-600 hover:border-orange-600 sm:px-5 sm:py-3"
+            className="inline-flex w-full items-center justify-center rounded-sm border border-coral bg-coral px-4 py-2.5 text-center font-medium text-night transition-colors hover:border-orange-600 hover:bg-orange-600 sm:w-auto sm:px-5 sm:py-3"
           >
             View selected work
           </a>
@@ -573,62 +585,60 @@ export default function Hero() {
             href="https://github.com/HarunMuriuki"
             target="_blank"
             rel="noreferrer"
-             
-            className="text-paper/75 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper"
+            className="inline-flex items-center gap-2 text-paper/75 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper"
           >
-                        <div className=" flex gap-3">
-
             GitHub
-               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 mt-1 fill-current">
-                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.7 2.32 3.27 1.64.1-.72.4-1.21.72-1.49-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.71.78 1.15 1.78 1.15 3 0 4.29-2.6 5.23-5.09 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
-                </svg>
-                </div>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-current">
+              <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.7 2.32 3.27 1.64.1-.72.4-1.21.72-1.49-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.71.78 1.15 1.78 1.15 3 0 4.29-2.6 5.23-5.09 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+            </svg>
           </a>
           <a
             href="https://linkedin.com/in/harun-njihia"
             target="_blank"
             rel="noreferrer"
-            className="text-paper/75 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper"
+            className="inline-flex items-center gap-2 text-paper/75 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper"
           >
-            <div className=" flex gap-3">
             LinkedIn
-             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 mt-1 fill-current">
-                  <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.7H4.98V9.2h2.95v9.5ZM6.46 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42ZM19.02 18.7h-2.94v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7H9.82V9.2h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.56 1.96 3.56 4.5v5.22Z" />
-                </svg>
-                </div>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-current">
+              <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.7H4.98V9.2h2.95v9.5ZM6.46 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42ZM19.02 18.7h-2.94v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7H9.82V9.2h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.56 1.96 3.56 4.5v5.22Z" />
+            </svg>
           </a>
         </div>
       </div>
 
       <div
         ref={fieldRef}
-        className="relative mx-auto h-[390px] w-full max-w-[560px] sm:h-[440px] lg:h-[500px]"
+        className="relative mx-auto hidden w-full min-w-0 max-w-[560px] sm:block sm:h-[440px] lg:h-[500px]"
       >
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <IdCard fieldSize={fieldSize} />
+        <div className="relative sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2">
+          <IdCard fieldSize={fieldSize} allowDrag={orbitLayout} />
         </div>
-        {stickers.map((s, i) => (
-          <Sticker
-            key={s.label}
-            index={i}
-            label={s.label}
-            cls={s.cls}
-            r={s.r}
-            slotIndex={slotOf[i]}
-            slot={
-              orbitSlots[slotOf[i]] ?? {
-                x: fieldSize.w / 2,
-                y: fieldSize.h / 2,
+
+        <div className="hidden sm:contents">
+          {stickers.map((s, i) => (
+            <Sticker
+              key={s.label}
+              index={i}
+              label={s.label}
+              cls={s.cls}
+              r={s.r}
+              slotIndex={slotOf[i]}
+              slot={
+                orbitSlots[slotOf[i]] ?? {
+                  x: fieldSize.w / 2,
+                  y: fieldSize.h / 2,
+                }
               }
-            }
-            slots={orbitSlots}
-            fieldSize={fieldSize}
-            fieldRef={fieldRef}
-            reduce={reduce}
-            onAssign={assignSticker}
-          />
-        ))}
-        <p className="pointer-events-none absolute bottom-0 left-1/2 w-full -translate-x-1/2 text-center text-[10px] leading-relaxed text-paper/35 sm:text-[11px]">
+              slots={orbitSlots}
+              fieldSize={fieldSize}
+              fieldRef={fieldRef}
+              reduce={reduce}
+              onAssign={assignSticker}
+            />
+          ))}
+        </div>
+
+        <p className="pointer-events-none absolute bottom-0 left-1/2 hidden w-full -translate-x-1/2 text-center text-[10px] leading-relaxed text-paper/35 sm:block sm:text-[11px]">
           {/* Drag a tag. It snaps to the nearest point on the orbit and swaps with its neighbour. */}
         </p>
       </div>
